@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DovizKibris.com — Digital Ad Campaign Showcase</title>
+<meta property="og:title" content="DovizKibris.com — Instagram, Facebook & Google Ad Campaign Showcase" />
+<meta property="og:description" content="Interactive preview of 6 video ads, feed poster, 4-slide carousel, 2 story ads & Google Search ad for North Cyprus." />
+<meta property="og:image" content="https://ardalanea.github.io/dovizkibris-campaign/03_Feed_Poster_4x5/03_Feed_Poster_4x5.png" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F6FAFA;
+    --surface: #FFFFFF;
+    --surface-soft: #EEF6F6;
+    --ink: #0A1416;
+    --ink-2: #4A5E63;
+    --ink-3: #7A8F94;
+    --brand: #14C8C3;
+    --brand-dark: #0EA5A0;
+    --brand-soft: rgba(20, 200, 195, 0.12);
+    --border: rgba(10, 20, 22, 0.08);
+    --shadow-sm: 0 2px 10px rgba(10, 20, 22, 0.04);
+    --shadow-md: 0 12px 32px rgba(10, 20, 22, 0.07);
+    --shadow-lg: 0 24px 60px rgba(10, 20, 22, 0.12);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(246, 250, 250, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-logo-pill {
+    background: var(--brand);
+    padding: 6px 12px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .brand-wrap img {
+    height: 26px;
+    width: auto;
+    display: block;
+  }
+  .brand-pill {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 999px;
+    transition: background 0.18s, color 0.18s;
+  }
+  .nav-links a:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .lang-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  section {
+    padding: 72px 0;
+    scroll-margin-top: 80px;
+  }
+  section + section {
+    border-top: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+  h1 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    color: var(--ink);
+    max-width: 820px;
+  }
+  h2 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .lead {
+    font-size: 17px;
+    color: var(--ink-2);
+    max-width: 720px;
+    margin-top: 16px;
+  }
+  .section-head {
+    margin-bottom: 36px;
+  }
+  .section-head p {
+    font-size: 16px;
+    color: var(--ink-2);
+    max-width: 720px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0 68px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .stat-num span {
+    color: var(--brand-dark);
+  }
+  .stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-top: 6px;
+  }
+
+  /* Journey Visual Box */
+  .journey-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+  }
+  .journey-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 18px;
+  }
+  .journey-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .journey-step + .journey-step {
+    margin-top: 12px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .journey-step h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .journey-step p {
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .city-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+  .chip {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--surface-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .chip.brand {
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+  }
+
+  /* Video Showcase Section */
+  .video-studio {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .iphone-shell {
+    position: sticky;
+    top: 86px;
+    background: #0A1416;
+    border-radius: 46px;
+    padding: 12px;
+    box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255,255,255,0.12);
+    width: 360px;
+    margin: 0 auto;
+  }
+  .iphone-screen {
+    position: relative;
+    background: #000;
+    border-radius: 36px;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+  }
+  .iphone-notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 24px;
+    background: #0A1416;
+    border-radius: 999px;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .reel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #0A1416;
+  }
+  .reel-top-badge {
+    position: absolute;
+    top: 42px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .reel-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(10, 20, 22, 0.58);
+    backdrop-filter: blur(8px);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .reel-overlay-bar {
+    background: #101A1D;
+    color: #FFFFFF;
+    padding: 12px 14px 14px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .reel-acct {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+  }
+  .reel-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--brand);
+    padding: 4px;
+    object-fit: contain;
+  }
+  .reel-acct-name {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .reel-sponsored {
+    font-size: 11px;
+    color: rgba(255,255,255,0.68);
+  }
+  .reel-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--brand);
+    color: #062120;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .reel-caption-mini {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Video Selector Cards */
+  .video-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .video-card {
+    text-align: left;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .video-card:hover {
+    border-color: rgba(20, 200, 195, 0.55);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .video-card.active {
+    border-color: var(--brand);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1FBFB 100%);
+    box-shadow: 0 12px 28px rgba(20, 200, 195, 0.16);
+  }
+  .vcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vcard-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .vcard-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-2);
+  }
+  .badge.vo {
+    background: #0A1416;
+    color: #FFFFFF;
+  }
+  .video-card h3 {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .video-card p {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+  .vcard-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+
+  /* Active Ad Copy Box under Video Grid */
+  .adcopy-box {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .adcopy-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .adcopy-headline {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .adcopy-text {
+    font-size: 14px;
+    color: var(--ink-2);
+    white-space: pre-line;
+  }
+
+  /* Feed & Carousel Grid */
+  .feed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .ig-post {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+  }
+  .ig-head {
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .ig-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ig-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--brand-dark);
+    padding: 5px;
+    object-fit: contain;
+    background: var(--brand);
+  }
+  .ig-handle {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .ig-sub {
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .ig-role-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .ig-media {
+    position: relative;
+    background: var(--bg);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .ig-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .ig-media:hover img {
+    transform: scale(1.015);
+  }
+  .ig-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 15px;
+    background: #F1FBFB;
+    border-top: 1px solid rgba(20, 200, 195, 0.2);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+  .ig-body {
+    padding: 14px 16px 18px;
+  }
+  .ig-body h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .ig-body p {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  /* Carousel Controls */
+  .car-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(10, 20, 22, 0.72);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: background 0.18s;
+  }
+  .car-btn:hover { background: #0A1416; }
+  .car-prev { left: 10px; }
+  .car-next { right: 10px; }
+  .car-counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(10, 20, 22, 0.72);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    z-index: 5;
+  }
+  .car-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0 2px;
+    background: var(--surface);
+  }
+  .car-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: #D0DDE0;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.18s;
+  }
+  .car-dot.active {
+    background: var(--brand);
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  /* Story Ads Section */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .story-showcase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .story-phone {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0A1416;
+    padding: 7px;
+    box-shadow: var(--shadow-lg);
+    cursor: zoom-in;
+  }
+  .story-inner {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+  }
+  .story-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .story-bars {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    z-index: 4;
+  }
+  .story-bar {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.4);
+  }
+  .story-bar.fill { background: #FFFFFF; }
+  .story-header {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 4;
+    background: rgba(10, 20, 22, 0.45);
+    backdrop-filter: blur(8px);
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .story-header img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--brand);
+    padding: 2px;
+    object-fit: contain;
+  }
+  .story-sticker {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FFFFFF;
+    color: #0A1416;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    white-space: nowrap;
+    border: 1.5px solid var(--brand);
+    z-index: 5;
+  }
+  .story-info h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .story-info p {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+  }
+  .story-bullet {
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 600;
+    background: var(--bg);
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  /* Google Search Mockup */
+  .google-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .google-browser {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    box-shadow: var(--shadow-md);
+  }
+  .g-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #DCE4E6;
+    border-radius: 999px;
+    padding: 12px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 14px;
+  }
+  .g-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .g-query {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .g-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .g-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .g-chip.active, .g-chip:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .g-ad-card {
+    background: #FAFCFC;
+    border: 1.5px solid rgba(20, 200, 195, 0.45);
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .g-sponsored {
+    font-size: 12px;
+    font-weight: 800;
+    color: #202124;
+    margin-bottom: 8px;
+  }
+  .g-site-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .g-favicon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--brand-dark);
+    padding: 4px;
+    background: var(--brand);
+    object-fit: contain;
+  }
+  .g-domain {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #202124;
+    line-height: 1.1;
+  }
+  .g-url {
+    font-size: 12px;
+    color: #5F6368;
+  }
+  .g-headline {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1A0DAB;
+    line-height: 1.28;
+    margin: 6px 0 8px;
+  }
+  .g-desc {
+    font-size: 14px;
+    color: #4D5156;
+    line-height: 1.52;
+  }
+  .kw-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kw-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .kw-card p {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+  }
+  .kw-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kw-tag {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+  }
+
+  /* Roadmap Section */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .phase-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .phase-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .phase-card p {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+  }
+  .phase-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .phase-list li {
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 500;
+    padding-left: 20px;
+    position: relative;
+  }
+  .phase-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--brand-dark);
+    font-weight: 800;
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 0 60px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-3);
+    font-size: 13.5px;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 22, 0.86);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 92vw;
+    max-height: 90vh;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: #FFFFFF;
+    color: var(--ink);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+  @media (max-width: 1024px) {
+    .hero-grid, .video-studio, .google-grid, .stories-grid { grid-template-columns: 1fr; }
+    .feed-grid, .roadmap-grid { grid-template-columns: 1fr; }
+    .iphone-shell { position: static; width: 100%; max-width: 315px; }
+    .nav-links { display: none; }
+    .mobile-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 16px 10px;
+      border-top: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    .mobile-nav a {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    .topbar-inner { padding: 10px 16px; gap: 10px; }
+    .brand-pill { display: none; }
+    .brand-wrap img { height: 22px; }
+    .lang-btn { padding: 5px 10px; font-size: 11.5px; }
+    section { padding: 44px 0; scroll-margin-top: 108px; }
+    .hero { padding: 34px 0 44px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 23px; }
+    .lead { font-size: 15px; }
+    .video-list, .stat-row, .story-showcase { grid-template-columns: 1fr; }
+    .stat-row { gap: 10px; }
+    .stat-card { padding: 15px; }
+    .journey-card, .story-showcase, .google-browser, .kw-card, .phase-card { padding: 18px; }
+    .story-phone { max-width: 260px; margin: 0 auto; }
+    .iphone-shell { border-radius: 36px; padding: 9px; max-width: 300px; }
+    .iphone-screen { border-radius: 28px; }
+    .video-card { padding: 15px; }
+    .adcopy-box { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#overview" class="brand-wrap">
+      <span class="brand-logo-pill"><img src="_presentation_assets/DovizKibris_Logo.png" alt="DovizKibris.com" /></span>
+      <span class="brand-pill" data-en="Client Campaign Showcase" data-tr="Müşteri Kampanya Sunumu">Client Campaign Showcase</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#overview" data-en="Overview" data-tr="Özet">Overview</a>
+      <a href="#videos" data-en="6 Video Ads" data-tr="6 Video Reklam">6 Video Ads</a>
+      <a href="#feed" data-en="Feed & Carousel" data-tr="Akış & Karusel">Feed &amp; Carousel</a>
+      <a href="#stories" data-en="Story Ads" data-tr="Hikaye Reklamları">Story Ads</a>
+      <a href="#google" data-en="Google Search" data-tr="Google Arama">Google Search</a>
+      <a href="#roadmap" data-en="Launch Plan" data-tr="Yayın Planı">Launch Plan</a>
+    </nav>
+
+    <div class="lang-switch" aria-label="Presentation language">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-tr" onclick="setLang('tr')">TR</button>
+      <a class="lang-btn" href="index.html" style="text-decoration:none;">فارسی</a>
+    </div>
+  </div>
+  <nav class="mobile-nav">
+    <a href="#overview" data-en="Overview" data-tr="Özet">Overview</a>
+    <a href="#videos" data-en="6 Videos" data-tr="6 Video">6 Videos</a>
+    <a href="#feed" data-en="Feed & Carousel" data-tr="Akış & Karusel">Feed &amp; Carousel</a>
+    <a href="#stories" data-en="Stories" data-tr="Hikayeler">Stories</a>
+    <a href="#google" data-en="Google" data-tr="Google">Google</a>
+    <a href="#roadmap" data-en="Plan" data-tr="Plan">Plan</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO / OVERVIEW -->
+  <section id="overview" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-en="Instagram · Facebook · Google Search" data-tr="Instagram · Facebook · Google Arama">Instagram · Facebook · Google Search</span>
+          </div>
+          <h1 data-en="How People in North Cyprus Will Discover DovizKibris.com" data-tr="Kuzey Kıbrıs'taki Kullanıcılar DovizKibris.com'u Nasıl Keşfedecek?">
+            How People in North Cyprus Will Discover DovizKibris.com
+          </h1>
+          <p class="lead" data-en="Instead of imagining how ads will look, explore every real video, swipeable carousel, Instagram Story, and Google Search result right here — exactly as residents in Lefkoşa, Girne, Gazimağusa, İskele, and Güzelyurt will see them on their phones." data-tr="Reklamların nasıl görüneceğini hayal etmek yerine; Lefkoşa, Girne, Gazimağusa, İskele ve Güzelyurt'taki kullanıcıların telefonlarında göreceği tüm gerçek videoları, kaydırılabilir karuseli, Instagram Hikayelerini ve Google Arama reklamlarını burada canlı inceleyin.">
+            Instead of imagining how ads will look, explore every real video, swipeable carousel, Instagram Story, and Google Search result right here — exactly as residents in Lefkoşa, Girne, Gazimağusa, İskele, and Güzelyurt will see them on their phones.
+          </p>
+
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-num">6 <span>Videos</span></div>
+              <div class="stat-label" data-en="9:16 Reels & Story Ads (3 with Turkish Voiceover)" data-tr="9:16 Reels & Hikaye Videosu (3 Türkçe Seslendirmeli)">9:16 Reels &amp; Story Ads (3 with Turkish Voiceover)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">4 <span>Visual Sets</span></div>
+              <div class="stat-label" data-en="Feed Poster, 4-Slide Carousel, 2 Stories & Comparison" data-tr="Akış Posteri, 4 Slayt Karusel, 2 Hikaye & Karşılaştırma">Feed Poster, 4-Slide Carousel, 2 Stories &amp; Comparison</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">3 <span>Channels</span></div>
+              <div class="stat-label" data-en="Instagram, Facebook & Google Search — 100% Informational" data-tr="Instagram, Facebook & Google Arama — %100 Bilgilendirme">Instagram, Facebook &amp; Google Search — 100% Informational</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey-card">
+          <div class="journey-title" data-en="The Simple 3-Step User Journey" data-tr="3 Adımda Kullanıcı Yolculuğu">The Simple 3-Step User Journey</div>
+
+          <div class="journey-step">
+            <div class="step-num">1</div>
+            <div>
+              <h4 data-en="Stop the Scroll or Catch the Search" data-tr="Akışta Dikkat Çek veya Aramada Yakala">Stop the Scroll or Catch the Search</h4>
+              <p data-en="Users scrolling Instagram/Facebook see crisp daylight videos with today's USD, EUR & STG rates — or search 'kıbrıs döviz kuru' on Google." data-tr="Instagram/Facebook'ta gezenler güncel USD, EUR ve STG kurlarını gösteren temiz videolar görür; Google'da 'kıbrıs döviz kuru' arayanlar ilk sırada bizi görür.">Users scrolling Instagram/Facebook see crisp daylight videos with today's USD, EUR &amp; STG rates — or search 'kıbrıs döviz kuru' on Google.</p>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-num">2</div>
+            <div>
+              <h4 data-en="One Tap — Zero App Download" data-tr="Tek Tıkla Aç — Uygulama İndirme Yok">One Tap — Zero App Download</h4>
+              <p data-en="Tapping the ad opens dovizkibris.com directly in their mobile browser in 2 seconds. No App Store friction, no sign-up." data-tr="Reklama dokunulduğunda dovizkibris.com 2 saniyede telefon tarayıcısında açılır. Uygulama indirme veya üyelik engeli yok.">Tapping the ad opens dovizkibris.com directly in their mobile browser in 2 seconds. No App Store friction, no sign-up.</p>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-num">3</div>
+            <div>
+              <h4 data-en="Daily Habit & Bookmark" data-tr="Günlük Alışkanlık ve Favorilere Ekleme">Daily Habit &amp; Bookmark</h4>
+              <p data-en="Retargeting reminders bring visitors back so checking DovizKibris.com before exchanging money becomes a daily North Cyprus habit." data-tr="Yeniden hedefleme reklamları ziyaretçileri geri getirir; döviz bozdurmadan önce DovizKibris.com'a bakmak günlük bir KKTC alışkanlığına dönüşür.">Retargeting reminders bring visitors back so checking DovizKibris.com before exchanging money becomes a daily North Cyprus habit.</p>
+            </div>
+          </div>
+
+          <div class="city-chips">
+            <span class="chip brand">KKTC Target:</span>
+            <span class="chip">Lefkoşa</span>
+            <span class="chip">Girne</span>
+            <span class="chip">Gazimağusa</span>
+            <span class="chip">İskele</span>
+            <span class="chip">Güzelyurt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 VIDEO ADS IN INTERACTIVE IPHONE -->
+  <section id="videos">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-en="Instagram Reels · Facebook Reels · Stories" data-tr="Instagram Reels · Facebook Reels · Hikayeler">Instagram Reels · Facebook Reels · Stories</span></div>
+        <h2 data-en="Interactive Phone Preview: All 6 Video Ads" data-tr="İnteraktif Telefon Önizlemesi: Tüm 6 Video Reklam">Interactive Phone Preview: All 6 Video Ads</h2>
+        <p data-en="Click any of the 6 video cards on the right to play it live inside the iPhone Reels frame — complete with the real Turkish Sponsored caption and 'Daha Fazla Bilgi' button." data-tr="Sağdaki 6 video kartından herhangi birine tıklayarak iPhone Reels ekranında canlı oynatın — gerçek Türkçe Sponsorlu metni ve 'Daha Fazla Bilgi' butonuyla birlikte.">
+          Click any of the 6 video cards on the right to play it live inside the iPhone Reels frame — complete with the real Turkish Sponsored caption and 'Daha Fazla Bilgi' button.
+        </p>
+      </div>
+
+      <div class="video-studio">
+        <!-- Phone Mockup -->
+        <div class="iphone-shell" id="reel-phone">
+          <div style="text-align:center;margin-bottom:10px;">
+            <span class="reel-tag" id="phone-badge" style="background:rgba(20,200,195,0.22);color:#7FF5F1;">Video 01 · 20.4s · Turkish VO</span>
+          </div>
+          <div class="iphone-screen">
+            <div class="iphone-notch"></div>
+            <video id="reel-player" class="reel-video" controls playsinline preload="metadata" poster="01_Hero_Reel/01_Hero_Reel_Cover.png">
+              <source src="01_Hero_Reel/01_Hero_Product_Reel_9x16.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="reel-overlay-bar">
+            <div class="reel-acct">
+              <img class="reel-avatar" src="_presentation_assets/DovizKibris_Logo.png" alt="@dovizkibris" />
+              <div>
+                <div class="reel-acct-name">dovizkibris</div>
+                <div class="reel-sponsored">Sponsorlu</div>
+              </div>
+            </div>
+            <div class="reel-caption-mini" id="phone-caption">
+              Kıbrıs'ta canlı döviz kurları artık tek tıkla cebinde! Dolar (USD), Euro (EUR) ve Sterlin (STG) alış-satış fiyatlarını saniyesi saniyesine takip et.
+            </div>
+            <div class="reel-cta-btn">
+              <span>Daha Fazla Bilgi · dovizkibris.com</span>
+              <span>›</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Clickable Video Cards -->
+        <div>
+          <div class="video-list" id="video-cards"></div>
+
+          <div class="adcopy-box">
+            <div class="adcopy-label" data-en="Full Turkish Ad Copy Shown Below This Video" data-tr="Bu Videonun Altında Görünecek Tam Türkçe Reklam Metni">Full Turkish Ad Copy Shown Below This Video</div>
+            <div class="adcopy-headline" id="copy-headline">Kıbrıs'ta Canlı Döviz Kurları</div>
+            <div class="adcopy-text" id="copy-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEED POSTER, INTERACTIVE CAROUSEL & COMPARISON -->
+  <section id="feed">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-en="Instagram Feed · Facebook Feed" data-tr="Instagram Akışı · Facebook Akışı">Instagram Feed · Facebook Feed</span></div>
+        <h2 data-en="Feed Poster, Interactive 4-Slide Carousel & Retargeting Ad" data-tr="Akış Posteri, Kaydırılabilir 4 Slayt Karusel ve Yeniden Hedefleme">Feed Poster, Interactive 4-Slide Carousel &amp; Retargeting Ad</h2>
+        <p data-en="Try clicking the arrows on the middle Carousel to swipe through all 4 slides just like a real Instagram user. Click any image to view it full-screen." data-tr="Ortadaki Karuseldeki oklara tıklayarak gerçek bir Instagram kullanıcısı gibi 4 slaytı kaydırabilirsiniz. Herhangi bir görsele tıklayarak tam ekran inceleyin.">
+          Try clicking the arrows on the middle Carousel to swipe through all 4 slides just like a real Instagram user. Click any image to view it full-screen.
+        </p>
+      </div>
+
+      <div class="feed-grid">
+        <!-- 1: Flagship 4:5 Poster -->
+        <article class="ig-post">
+          <div class="ig-head">
+            <div class="ig-user">
+              <img class="ig-avatar" src="_presentation_assets/DovizKibris_Logo.png" alt="dovizkibris" />
+              <div>
+                <div class="ig-handle">dovizkibris</div>
+                <div class="ig-sub">Sponsorlu</div>
+              </div>
+            </div>
+            <span class="ig-role-pill" data-en="4:5 Feed Poster" data-tr="4:5 Akış Posteri">4:5 Feed Poster</span>
+          </div>
+          <div class="ig-media" onclick="openLightbox('03_Feed_Poster_4x5/03_Feed_Poster_4x5.png')">
+            <img src="03_Feed_Poster_4x5/03_Feed_Poster_4x5.png" alt="Flagship 4:5 Feed Poster" />
+          </div>
+          <div class="ig-cta">
+            <span>Daha Fazla Bilgi</span>
+            <span>dovizkibris.com ›</span>
+          </div>
+          <div class="ig-body">
+            <h4>Canlı USD, EUR, STG Kurları</h4>
+            <p>Kıbrıs'taki en güçlü döviz kuru kaynağı artık tek ekranda. Anlık USD, EUR, STG alış ve satış kurları — uygulama indirmeden hızlı mobil erişim.</p>
+          </div>
+        </article>
+
+        <!-- 2: Interactive 4-Slide Carousel -->
+        <article class="ig-post">
+          <div class="ig-head">
+            <div class="ig-user">
+              <img class="ig-avatar" src="_presentation_assets/DovizKibris_Logo.png" alt="dovizkibris" />
+              <div>
+                <div class="ig-handle">dovizkibris</div>
+                <div class="ig-sub">Sponsorlu</div>
+              </div>
+            </div>
+            <span class="ig-role-pill" data-en="Interactive 4-Slide Carousel" data-tr="4 Slaytlı Karusel">Interactive 4-Slide Carousel</span>
+          </div>
+          <div class="ig-media">
+            <span class="car-counter" id="car-counter">1 / 4</span>
+            <button class="car-btn car-prev" onclick="moveCarousel(-1)" aria-label="Previous slide">‹</button>
+            <img id="car-img" src="04_Carousel_4Slides/04_Carousel_Slide_01.png" alt="Carousel Slide 1" onclick="openLightbox(this.src)" />
+            <button class="car-btn car-next" onclick="moveCarousel(1)" aria-label="Next slide">›</button>
+          </div>
+          <div class="car-dots" id="car-dots">
+            <button class="car-dot active" onclick="goCarousel(0)" aria-label="Slide 1"></button>
+            <button class="car-dot" onclick="goCarousel(1)" aria-label="Slide 2"></button>
+            <button class="car-dot" onclick="goCarousel(2)" aria-label="Slide 3"></button>
+            <button class="car-dot" onclick="goCarousel(3)" aria-label="Slide 4"></button>
+          </div>
+          <div class="ig-cta">
+            <span id="car-headline">Kıbrıs'ta Kur Takibi Artık 2 Saniye</span>
+            <span>›</span>
+          </div>
+          <div class="ig-body">
+            <h4 data-en="Swipeable 3-Feature Walkthrough" data-tr="Kaydırılabilir 3 Özellik Turu">Swipeable 3-Feature Walkthrough</h4>
+            <p>Kıbrıs'ta güncel döviz kuru aramakla vakit kaybetme! Kaydır ve DovizKibris.com'un 3 kolay özelliğini keşfet: Anlık kurlar, Arşiv Takvimi ve Uygulamasız erişim.</p>
+          </div>
+        </article>
+
+        <!-- 3: 1:1 Comparison Ad -->
+        <article class="ig-post">
+          <div class="ig-head">
+            <div class="ig-user">
+              <img class="ig-avatar" src="_presentation_assets/DovizKibris_Logo.png" alt="dovizkibris" />
+              <div>
+                <div class="ig-handle">dovizkibris</div>
+                <div class="ig-sub">Sponsorlu</div>
+              </div>
+            </div>
+            <span class="ig-role-pill" data-en="1:1 Retargeting Ad" data-tr="1:1 Yeniden Hedefleme">1:1 Retargeting Ad</span>
+          </div>
+          <div class="ig-media" onclick="openLightbox('06_Comparison_Square_1x1/06_Comparison_Ad_1x1.png')">
+            <img src="06_Comparison_Square_1x1/06_Comparison_Ad_1x1.png" alt="Old Way vs DovizKibris Comparison" />
+          </div>
+          <div class="ig-cta">
+            <span>Eski Yöntemi Bırak — Canlı Kura Geç</span>
+            <span>›</span>
+          </div>
+          <div class="ig-body">
+            <h4>Hâlâ tek tek site gezip kur mu arıyorsun?</h4>
+            <p>USD, EUR ve STG tek ekranda, arşiv takvimiyle geçmiş tarih kurları ve uygulama indirmeden 2 saniyede açılan hızlı mobil ekran.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY ADS -->
+  <section id="stories">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-en="Full-Screen 9:16 Stories" data-tr="Tam Ekran 9:16 Hikayeler">Full-Screen 9:16 Stories</span></div>
+        <h2 data-en="Instagram & Facebook Story Ads (2 Variations)" data-tr="Instagram & Facebook Hikaye Reklamları (2 Varyasyon)">Instagram &amp; Facebook Story Ads (2 Variations)</h2>
+        <p data-en="Designed with an exact bottom safe-zone so Instagram's clickable link sticker sits cleanly without covering any numbers or text." data-tr="Instagram'ın tıklanabilir bağlantı etiketinin hiçbir rakamı veya yazıyı kapatmaması için alt güvenli alanla özel olarak tasarlandı.">
+          Designed with an exact bottom safe-zone so Instagram's clickable link sticker sits cleanly without covering any numbers or text.
+        </p>
+      </div>
+
+      <div class="stories-grid">
+        <div class="story-showcase">
+          <div class="story-phone" onclick="openLightbox('05_Story_Ads_9x16/05_Story_A_LiveRates_9x16.png')">
+            <div class="story-inner">
+              <div class="story-bars"><div class="story-bar fill"></div><div class="story-bar"></div></div>
+              <div class="story-header">
+                <img src="_presentation_assets/DovizKibris_Logo.png" alt="logo" />
+                <span>dovizkibris · Sponsorlu</span>
+              </div>
+              <img src="05_Story_Ads_9x16/05_Story_A_LiveRates_9x16.png" alt="Story A Live Rates" />
+              <div class="story-sticker">🔗 Canlı Kurları Gör 💱</div>
+            </div>
+          </div>
+          <div class="story-info">
+            <span class="badge" style="margin-bottom:10px;display:inline-block;">Story A · Direct Traffic</span>
+            <h3 data-en="Daily Live Rate Hook" data-tr="Günlük Canlı Kur Kancası">Daily Live Rate Hook</h3>
+            <p data-en="Appears between friends' Instagram Stories. Asks the exact daily question ('How much is Dollar, Euro & Pound today?') and invites a single tap to dovizkibris.com." data-tr="Arkadaşların Hikayeleri arasında görünür. Günlük soruyu ('Bugün Dolar, Euro ve Sterlin ne kadar?') sorar ve tek dokunuşla dovizkibris.com'a yönlendirir.">
+              Appears between friends' Instagram Stories. Asks the exact daily question ("How much is Dollar, Euro &amp; Pound today?") and invites a single tap to dovizkibris.com.
+            </p>
+            <div class="story-bullet">Link Sticker: <strong>Canlı Kurları Gör 💱 → dovizkibris.com</strong></div>
+          </div>
+        </div>
+
+        <div class="story-showcase">
+          <div class="story-phone" onclick="openLightbox('05_Story_Ads_9x16/05_Story_B_ArchiveCalendar_9x16.png')">
+            <div class="story-inner">
+              <div class="story-bars"><div class="story-bar fill"></div><div class="story-bar fill"></div></div>
+              <div class="story-header">
+                <img src="_presentation_assets/DovizKibris_Logo.png" alt="logo" />
+                <span>dovizkibris · Sponsorlu</span>
+              </div>
+              <img src="05_Story_Ads_9x16/05_Story_B_ArchiveCalendar_9x16.png" alt="Story B Archive Calendar" />
+              <div class="story-sticker">🔗 Eski Kurlara Bak 📅</div>
+            </div>
+          </div>
+          <div class="story-info">
+            <span class="badge" style="margin-bottom:10px;display:inline-block;">Story B · Unique Feature</span>
+            <h3 data-en="Historical Archive Calendar Hook" data-tr="Geçmiş Tarihli Arşiv Takvimi Kancası">Historical Archive Calendar Hook</h3>
+            <p data-en="Highlights DovizKibris.com's standout feature for accountants, real estate, rent contracts, and businesses: checking any past date's exact KKTC rate in 2 seconds." data-tr="Muhasebeciler, emlakçılar, kira sözleşmeleri ve işletmeler için DovizKibris.com'un en güçlü özelliğini öne çıkarır: geçmiş herhangi bir günün KKTC kurunu 2 saniyede görme.">
+              Highlights DovizKibris.com's standout feature for accountants, real estate, rent contracts, and businesses: checking any past date's exact KKTC rate in 2 seconds.
+            </p>
+            <div class="story-bullet">Link Sticker: <strong>Eski Kurlara Bak 📅 → dovizkibris.com</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE SEARCH AD PREVIEW -->
+  <section id="google">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-en="High-Intent Search Capture" data-tr="Yüksek Niyetli Arama Yakalama">High-Intent Search Capture</span></div>
+        <h2 data-en="Live Google Search Ad Preview" data-tr="Canlı Google Arama Reklamı Önizlemesi">Live Google Search Ad Preview</h2>
+        <p data-en="When someone in North Cyprus actively types a currency search into Google, DovizKibris.com appears right at Position #1 — capturing people who need a rate right now." data-tr="Kuzey Kıbrıs'ta bir kullanıcı Google'a döviz kuru yazdığında DovizKibris.com doğrudan 1. sırada görünür — o an kura ihtiyacı olan kişiyi yakalar.">
+          When someone in North Cyprus actively types a currency search into Google, DovizKibris.com appears right at Position #1 — capturing people who need a rate right now.
+        </p>
+      </div>
+
+      <div class="google-grid">
+        <div class="google-browser">
+          <div class="g-search-bar">
+            <span class="g-logo"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span>
+            <span class="g-query" id="g-query-text">kıbrıs döviz kuru</span>
+          </div>
+          <div class="g-chips">
+            <button class="g-chip active" onclick="setGoogleQuery(this, 'kıbrıs döviz kuru', 'Kıbrıs Anlık Döviz Kurları — KKTC Dolar, Euro, Sterlin')">kıbrıs döviz kuru</button>
+            <button class="g-chip" onclick="setGoogleQuery(this, 'kktc sterlin kuru', 'Bugünkü KKTC Döviz Kuru — Kıbrıs Sterlin, Dolar, Euro')">kktc sterlin kuru</button>
+            <button class="g-chip" onclick="setGoogleQuery(this, 'girne dolar kuru', 'DovizKibris.com Canlı Kur — Ücretsiz Canlı Kur Takibi')">girne dolar kuru</button>
+          </div>
+
+          <div class="g-ad-card">
+            <div class="g-sponsored">Sponsorlu</div>
+            <div class="g-site-row">
+              <img class="g-favicon" src="_presentation_assets/DovizKibris_Logo.png" alt="dovizkibris.com" />
+              <div>
+                <div class="g-domain">DovizKibris.com</div>
+                <div class="g-url">https://dovizkibris.com</div>
+              </div>
+            </div>
+            <div class="g-headline" id="g-headline-text">Kıbrıs Anlık Döviz Kurları — KKTC Dolar, Euro, Sterlin</div>
+            <div class="g-desc">
+              Kıbrıs güncel Dolar, Euro ve Sterlin alış-satış kurlarını tek ekranda anlık takip edin. Uygulama indirmeden, ücretsiz ve hızlı KKTC döviz kurları ve geçmiş tarihli kur arşivi.
+            </div>
+          </div>
+        </div>
+
+        <div class="kw-card">
+          <h3 data-en="Targeted North Cyprus Keywords" data-tr="Hedeflenen Kuzey Kıbrıs Anahtar Kelimeleri">Targeted North Cyprus Keywords</h3>
+          <p data-en="Every keyword is strictly Cyprus-focused, with negative keywords blocking unrelated crypto, betting, or real estate listings — so every dollar goes to real rate-checkers." data-tr="Her anahtar kelime tamamen Kıbrıs odaklıdır; negatif kelimeler kripto, bahis veya alakasız ilanları engeller — böylece bütçenin tamamı gerçek kur arayanlara gider.">
+            Every keyword is strictly Cyprus-focused, with negative keywords blocking unrelated crypto, betting, or real estate listings — so every dollar goes to real rate-checkers.
+          </p>
+          <div class="kw-tags">
+            <span class="kw-tag">kıbrıs döviz</span>
+            <span class="kw-tag">kıbrıs döviz kurları</span>
+            <span class="kw-tag">kktc döviz</span>
+            <span class="kw-tag">kktc dolar kuru</span>
+            <span class="kw-tag">kıbrıs sterlin kuru</span>
+            <span class="kw-tag">kıbrıs euro kuru</span>
+            <span class="kw-tag">lefkoşa döviz kuru</span>
+            <span class="kw-tag">girne döviz kuru</span>
+            <span class="kw-tag">mağusa döviz kuru</span>
+            <span class="kw-tag">kıbrıs güncel kur</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14-DAY LAUNCH PLAN -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-en="Simple Execution Plan" data-tr="Basit Uygulama Planı">Simple Execution Plan</span></div>
+        <h2 data-en="How the Campaign Runs in 3 Clear Phases" data-tr="Kampanya 3 Net Aşamada Nasıl İlerleyecek?">How the Campaign Runs in 3 Clear Phases</h2>
+        <p data-en="We test all creatives cleanly with a controlled starter budget, keep only the highest-performing ads, and turn visitors into daily repeat users." data-tr="Kontrollü bir başlangıç bütçesiyle tüm içerikleri test ediyor, yalnızca en yüksek performanslı reklamları açık bırakıyor ve ziyaretçileri günlük kullanıcılara dönüştürüyoruz.">
+          We test all creatives cleanly with a controlled starter budget, keep only the highest-performing ads, and turn visitors into daily repeat users.
+        </p>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="phase-card">
+          <span class="phase-badge" data-en="Phase 1 · Days 1–4" data-tr="Aşama 1 · 1–4. Gün">Phase 1 · Days 1–4</span>
+          <h3 data-en="Launch & Discovery" data-tr="Yayın ve Keşif">Launch &amp; Discovery</h3>
+          <p data-en="Introduce DovizKibris.com across North Cyprus on Reels, Stories, Feed, and Google Search." data-tr="DovizKibris.com'u Reels, Hikayeler, Akış ve Google Arama üzerinden tüm KKTC'ye tanıtıyoruz.">Introduce DovizKibris.com across North Cyprus on Reels, Stories, Feed, and Google Search.</p>
+          <ul class="phase-list">
+            <li data-en="Run all 6 videos + Feed Poster + 4-Slide Carousel" data-tr="6 video + Akış Posteri + 4 Slayt Karusel yayında">Run all 6 videos + Feed Poster + 4-Slide Carousel</li>
+            <li data-en="Capture active KKTC searchers on Google Search" data-tr="Google Arama'da anlık kur arayanları yakala">Capture active KKTC searchers on Google Search</li>
+            <li data-en="Measure which hooks get the cheapest clicks" data-tr="Hangi videonun en düşük tıklama maliyetini verdiğini ölç">Measure which hooks get the cheapest clicks</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-badge" data-en="Phase 2 · Days 5–7" data-tr="Aşama 2 · 5–7. Gün">Phase 2 · Days 5–7</span>
+          <h3 data-en="Optimize & Keep Winners" data-tr="Optimizasyon ve Kazananları Seçme">Optimize &amp; Keep Winners</h3>
+          <p data-en="Turn off slower ads and move budget automatically to the top 2–3 performing videos and visuals." data-tr="Daha yavaş performans gösteren reklamları kapatıp bütçeyi en iyi 2–3 video ve görsele aktarıyoruz.">Turn off slower ads and move budget automatically to the top 2–3 performing videos and visuals.</p>
+          <ul class="phase-list">
+            <li data-en="Pause any ad with low click-through rate (< 1%)" data-tr="Tıklama oranı düşük (< %1) reklamları durdur">Pause any ad with low click-through rate (&lt; 1%)</li>
+            <li data-en="Focus budget on lowest Cost-Per-Visit winners" data-tr="Bütçeyi en ucuz site ziyareti getiren kazananlara yönlendir">Focus budget on lowest Cost-Per-Visit winners</li>
+            <li data-en="Target: $0.04 – $0.12 per KKTC website visit" data-tr="Hedef: KKTC site ziyareti başına $0.04 – $0.12">Target: $0.04 – $0.12 per KKTC website visit</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <span class="phase-badge" data-en="Phase 3 · Days 8–14+" data-tr="Aşama 3 · 8–14. Gün ve Sonrası">Phase 3 · Days 8–14+</span>
+          <h3 data-en="Retargeting & Daily Habit" data-tr="Yeniden Hedefleme ve Alışkanlık">Retargeting &amp; Daily Habit</h3>
+          <p data-en="Gently remind people who watched our videos or visited the site so they bookmark dovizkibris.com." data-tr="Videolarımızı izleyen veya siteyi ziyaret eden kullanıcılara nazik hatırlatmalar yaparak dovizkibris.com'u favorilere eklemelerini sağlıyoruz.">Gently remind people who watched our videos or visited the site so they bookmark dovizkibris.com.</p>
+          <ul class="phase-list">
+            <li data-en="Show the 1:1 Comparison Ad & Archive Calendar Story" data-tr="1:1 Karşılaştırma ve Arşiv Takvimi Hikayesini göster">Show the 1:1 Comparison Ad &amp; Archive Calendar Story</li>
+            <li data-en="Cap frequency at 2–3×/week so ads never feel pushy" data-tr="Haftada maks. 2–3 gösterim sınırı ile rahatsızlık verme">Cap frequency at 2–3×/week so ads never feel pushy</li>
+            <li data-en="Build repeat direct traffic to dovizkibris.com" data-tr="dovizkibris.com için kalıcı ve ücretsiz günlük trafik oluştur">Build repeat direct traffic to dovizkibris.com</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>DovizKibris.com</strong> — Standalone Digital Ad Campaign Presentation</div>
+    <div data-en="100% Informational · Live USD, EUR & STG Rates · North Cyprus" data-tr="%100 Bilgilendirme · Anlık USD, EUR & STG Kurları · Kuzey Kıbrıs">100% Informational · Live USD, EUR &amp; STG Rates · North Cyprus</div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+  <img id="lightbox-img" src="" alt="Full preview" />
+</div>
+
+<script>
+const VIDEOS = [
+  {
+    num: "Video 01",
+    dur: "20.4s",
+    audioEn: "Turkish VO",
+    audioTr: "Türkçe Sesli",
+    isVo: true,
+    titleEn: "Hero Product Reel",
+    titleTr: "Ana Ürün Tanıtım Reels",
+    descEn: "Full guided tour inside the iPhone showing live USD/EUR/STG rates, Archive Calendar, and instant browser access.",
+    descTr: "Telefon ekranında canlı USD/EUR/STG kurları, Arşiv Takvimi ve uygulamasız erişimi anlatan ana tanıtım videosu.",
+    roleEn: "Awareness & Trust",
+    roleTr: "Bilinirlik & Güven",
+    src: "01_Hero_Reel/01_Hero_Product_Reel_9x16.mp4",
+    poster: "01_Hero_Reel/01_Hero_Reel_Cover.png",
+    headline: "Kıbrıs'ta Canlı Döviz Kurları",
+    copy: "Kıbrıs'ta canlı döviz kurları artık tek tıkla cebinde! 💱\nDolar (USD), Euro (EUR) ve Sterlin (STG) alış-satış fiyatlarını saniyesi saniyesine takip et. Geçmiş bir günün kurunu mu merak ediyorsun? Arşiv takviminden istediğin tarihi seç, anında gör.\n\nUygulama indirmeden, doğrudan tarayıcından hemen aç 👇\n🌐 dovizkibris.com"
+  },
+  {
+    num: "Video 02",
+    dur: "12.2s",
+    audioEn: "Music-Led",
+    audioTr: "Müzikli / Hızlı",
+    isVo: false,
+    titleEn: "Fast 12s Thumbstop Hook",
+    titleTr: "Hızlı 12sn Dikkat Çekici Reklam",
+    descEn: "Built for fast Instagram scrollers: 'Check the live rate in 2 seconds before exchanging money!' High click-through rate.",
+    descTr: "Hızlı kaydıran kullanıcılar için: 'Döviz bozdurmadan önce 2 saniyede canlı kuru kontrol et!' Yüksek tıklama odaklı.",
+    roleEn: "High-CTR Traffic",
+    roleTr: "Yüksek Tıklama",
+    src: "02_Fast_12s_Video_Ad/02_Fast_12s_Hook_Ad_9x16.mp4",
+    poster: "",
+    headline: "Döviz Bozdurmadan Önce Bak!",
+    copy: "Döviz bozdurmadan önce 2 saniyede canlı kuru kontrol et! ⚡\nKıbrıs piyasasının güncel USD, EUR ve STG alış-satış fiyatları uygulama indirmeden anında telefonunun tarayıcısında.\n\n👉 Hemen kontrol et: dovizkibris.com"
+  },
+  {
+    num: "Video 03",
+    dur: "14.3s",
+    audioEn: "Turkish VO",
+    audioTr: "Türkçe Sesli",
+    isVo: true,
+    titleEn: "Archive Calendar Explainer",
+    titleTr: "Arşiv Takvimi Anlatımı",
+    descEn: "Highlights checking past dates' exchange rates — a huge hook for rent contracts, businesses, and accountants in KKTC.",
+    descTr: "Geçmiş tarihli kurlara bakma özelliğini öne çıkarır — KKTC'de kira, muhasebe ve işletmeler için çok güçlü bir kanca.",
+    roleEn: "Feature Highlight",
+    roleTr: "Öne Çıkan Özellik",
+    src: "08_Video_ArchiveCalendar_VO/07_ArchiveCalendar_VO_9x16.mp4",
+    poster: "",
+    headline: "Geçmiş Tarihli Kur Arşivi Cebinde",
+    copy: "Geçen haftanın veya geçen ayın KKTC döviz kuru ne kadardı? 📅\nDovizKibris.com Arşiv Takvimi ile istediğin tarihi seç, o günün USD, EUR ve STG alış-satış kurlarını 2 saniyede gör.\n\n🌐 dovizkibris.com"
+  },
+  {
+    num: "Video 04",
+    dur: "14.3s",
+    audioEn: "Turkish VO",
+    audioTr: "Türkçe Sesli",
+    isVo: true,
+    titleEn: "Old Way vs. DovizKibris",
+    titleTr: "Eski Yöntem vs. DovizKibris",
+    descEn: "Contrasts jumping between cluttered sites and apps against one clean screen with zero download.",
+    descTr: "Karmaşık siteler arasında dolaşmak yerine uygulama indirmeden tek temiz ekranda kur görmenin farkını anlatır.",
+    roleEn: "Retargeting Winner",
+    roleTr: "Yeniden Hedefleme",
+    src: "09_Video_Comparison_VO/08_Comparison_VO_9x16.mp4",
+    poster: "",
+    headline: "Eski Yöntemi Bırak — Canlı Kura Geç",
+    copy: "Hâlâ tek tek site gezip güncel kur mu arıyorsun?\nDovizKibris.com ile USD, EUR ve STG tek ekranda — uygulama indirmeden 2 saniyede açılır.\n\n🌐 dovizkibris.com"
+  },
+  {
+    num: "Video 05",
+    dur: "12.2s",
+    audioEn: "Music-Led",
+    audioTr: "Müzikli / Modern",
+    isVo: false,
+    titleEn: "Bento Grid Lifestyle Ad",
+    titleTr: "Modern Bento Grid Tasarım",
+    descEn: "Apple-style modular bento cards showing live rates, archive, and mobile speed — works great even with sound off.",
+    descTr: "Apple tarzı modüler kartlarla canlı kur, arşiv ve mobil hızı gösterir — sesi kapalı izleyenlerde bile çok etkilidir.",
+    roleEn: "Sound-Off Friendly",
+    roleTr: "Sessiz İzlemeye Uygun",
+    src: "10_Video_BentoGrid_12s/09_BentoGrid_Lifestyle_9x16.mp4",
+    poster: "",
+    headline: "Kıbrıs'ın En Sade Döviz Ekranı",
+    copy: "Karmaşa yok, reklam kalabalığı yok, uygulama indirme yok. ⚡\nKuzey Kıbrıs'ın güncel Dolar, Euro ve Sterlin kurları tek ekranda: dovizkibris.com"
+  },
+  {
+    num: "Video 06",
+    dur: "10.2s",
+    audioEn: "Music-Led",
+    audioTr: "Müzikli / 10sn",
+    isVo: false,
+    titleEn: "Daily Rate Flash (10s)",
+    titleTr: "10 Saniyelik Günlük Kur Flaşı",
+    descEn: "Ultra-short 10-second oversized rate flash built for Instagram Stories and morning commuters checking today's numbers.",
+    descTr: "Instagram Hikayeleri ve sabah kura bakanlar için tasarlanmış 10 saniyelik büyük rakamlı hızlı kur flaşı.",
+    roleEn: "Story & Morning Flash",
+    roleTr: "Hikaye & Sabah Flaşı",
+    src: "11_Video_DailyFlash_10s/10_DailyRateFlash_9x16.mp4",
+    poster: "",
+    headline: "Bugün USD, EUR, STG Ne Kadar?",
+    copy: "Bugünkü KKTC Dolar, Euro ve Sterlin alış-satış kurlarını 2 saniyede kontrol et. 👇\n🌐 dovizkibris.com"
+  }
+];
+
+const CAROUSEL = [
+  { img: "04_Carousel_4Slides/04_Carousel_Slide_01.png", headline: "Kıbrıs'ta Kur Takibi Artık 2 Saniye" },
+  { img: "04_Carousel_4Slides/04_Carousel_Slide_02.png", headline: "Anlık USD, EUR, STG Alış & Satış" },
+  { img: "04_Carousel_4Slides/04_Carousel_Slide_03.png", headline: "Arşiv Takvimiyle Geçmiş Kurlar" },
+  { img: "04_Carousel_4Slides/04_Carousel_Slide_04.png", headline: "Uygulama Yok — dovizkibris.com" }
+];
+
+let currentLang = 'en';
+let activeVideoIdx = 0;
+let carIdx = 0;
+
+function renderVideoCards() {
+  const wrap = document.getElementById('video-cards');
+  wrap.innerHTML = VIDEOS.map((v, i) => `
+    <button class="video-card ${i === activeVideoIdx ? 'active' : ''}" onclick="selectVideo(${i}, true)">
+      <div class="vcard-top">
+        <span class="vcard-num">${v.num}</span>
+        <div class="vcard-meta">
+          <span class="badge">${v.dur}</span>
+          <span class="badge ${v.isVo ? 'vo' : ''}">${currentLang === 'en' ? v.audioEn : v.audioTr}</span>
+        </div>
+      </div>
+      <h3>${currentLang === 'en' ? v.titleEn : v.titleTr}</h3>
+      <p>${currentLang === 'en' ? v.descEn : v.descTr}</p>
+      <div class="vcard-foot">
+        <span>${currentLang === 'en' ? v.roleEn : v.roleTr}</span>
+        <span>${i === activeVideoIdx ? (currentLang === 'en' ? '▶ Playing in Phone' : '▶ Telefonda Açık') : (currentLang === 'en' ? 'Play Preview ›' : 'Önizle ›')}</span>
+      </div>
+    </button>
+  `).join('');
+}
+
+function selectVideo(idx, shouldPlay) {
+  activeVideoIdx = idx;
+  const v = VIDEOS[idx];
+  const player = document.getElementById('reel-player');
+  player.pause();
+  if (v.poster) player.setAttribute('poster', v.poster);
+  else player.removeAttribute('poster');
+  player.src = v.src;
+  player.load();
+  if (shouldPlay) {
+    player.play().catch(() => {});
+    if (window.innerWidth <= 1024) {
+      document.getElementById('reel-phone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  document.getElementById('phone-badge').textContent = `${v.num} · ${v.dur} · ${currentLang === 'en' ? v.audioEn : v.audioTr}`;
+  document.getElementById('phone-caption').textContent = v.copy.replace(/\n+/g, ' ');
+  document.getElementById('copy-headline').textContent = v.headline;
+  document.getElementById('copy-body').textContent = v.copy;
+  renderVideoCards();
+}
+
+function moveCarousel(delta) {
+  carIdx = (carIdx + delta + CAROUSEL.length) % CAROUSEL.length;
+  updateCarousel();
+}
+function goCarousel(idx) {
+  carIdx = idx;
+  updateCarousel();
+}
+function updateCarousel() {
+  const slide = CAROUSEL[carIdx];
+  document.getElementById('car-img').src = slide.img;
+  document.getElementById('car-counter').textContent = `${carIdx + 1} / ${CAROUSEL.length}`;
+  document.getElementById('car-headline').textContent = slide.headline;
+  document.querySelectorAll('#car-dots .car-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === carIdx);
+  });
+}
+
+function setGoogleQuery(btn, q, hl) {
+  document.querySelectorAll('.g-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('g-query-text').textContent = q;
+  document.getElementById('g-headline-text').textContent = hl;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+  document.querySelectorAll('[data-en][data-tr]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  const v = VIDEOS[activeVideoIdx];
+  document.getElementById('phone-badge').textContent = `${v.num} · ${v.dur} · ${lang === 'en' ? v.audioEn : v.audioTr}`;
+  renderVideoCards();
+}
+
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// Initialize
+selectVideo(0, false);
+updateCarousel();
+</script>
+</body>
+</html>
