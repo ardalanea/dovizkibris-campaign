@@ -236,7 +236,8 @@
   .tv-table-head {
     display: grid;
     grid-template-columns: 1.08fr 1fr 1fr;
-    padding: 0 14px 12px;
+    gap: 10px;
+    padding: 0 16px 12px;
     border-bottom: 2px solid var(--border);
     font-size: clamp(12px, 0.95vw, 15px);
     font-weight: 800;
@@ -245,7 +246,7 @@
     color: var(--ink-3);
   }
   .tv-table-head span:nth-child(2),
-  .tv-table-head span:nth-child(3) { text-align: right; }
+  .tv-table-head span:nth-child(3) { text-align: center; }
 
   .tv-rows {
     flex: 1;
@@ -309,7 +310,7 @@
   .tv-delta.up { background: var(--buy-bg); color: var(--buy-ink); }
   .tv-delta.down { background: var(--sell-bg); color: var(--sell-ink); }
 
-  .tv-price-wrap { text-align: right; }
+  .tv-price-wrap { text-align: center; }
   .tv-price {
     display: inline-block;
     font-size: clamp(28px, 3vw, 48px);
@@ -588,7 +589,7 @@
     gap: 14px;
   }
   body.mode-vertical .tv-rates-card { padding: 14px; }
-  body.mode-vertical .tv-table-head { padding: 0 8px 10px; font-size: 12px; }
+  body.mode-vertical .tv-table-head { padding: 0 10px 10px; font-size: 12px; }
   body.mode-vertical .tv-row { padding: 12px 10px; }
   body.mode-vertical .tv-flag { width: 44px; height: 30px; }
   body.mode-vertical .tv-code { font-size: 23px; }
