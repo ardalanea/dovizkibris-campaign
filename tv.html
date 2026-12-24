@@ -556,6 +556,9 @@
   body.mode-vertical .qr-info .domain { font-size: 20px; }
   body.mode-vertical .tv-footer { font-size: 12px; padding: 10px 14px; }
 
+  body.idle-tv {
+    cursor: none;
+  }
   /* Hardware 90-deg rotate helper for unrotated Smart TV browsers */
   body.rotated-90 {
     overflow: hidden;
@@ -569,6 +572,7 @@
     position: fixed;
     top: 0;
     left: 0;
+    background: var(--bg);
   }
   body.rotated-90 .tv-board {
     width: 100%;
@@ -576,7 +580,73 @@
     min-height: 0;
     border-radius: 0;
     box-shadow: none;
+    padding: 2.2vh;
+    gap: 1.6vh;
   }
+  body.rotated-90 .tv-header { padding: 1.8vh 2.2vh; gap: 1.2vh; border-radius: 2vh; }
+  body.rotated-90 .tv-logo-pill { padding: 1vh 1.6vh; border-radius: 1.2vh; }
+  body.rotated-90 .tv-logo-pill img { height: 4.2vh; }
+  body.rotated-90 .tv-title-block h1 { font-size: 3.1vh; }
+  body.rotated-90 .tv-title-block p { font-size: 1.6vh; }
+  body.rotated-90 .tv-live-badge { font-size: 1.6vh; padding: 0.8vh 1.6vh; }
+  body.rotated-90 .tv-time .clock { font-size: 4.1vh; }
+  body.rotated-90 .tv-time .date { font-size: 1.6vh; }
+
+  body.rotated-90 .tv-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vh;
+    flex: 1;
+    min-height: 0;
+  }
+  body.rotated-90 .tv-rates-card {
+    flex: 1.65;
+    padding: 1.8vh 2vh;
+    border-radius: 2.2vh;
+  }
+  body.rotated-90 .tv-table-head {
+    grid-template-columns: 1.15fr 1fr 1fr;
+    font-size: 1.65vh;
+    padding: 0 1.2vh 1.1vh;
+  }
+  body.rotated-90 .tv-row {
+    grid-template-columns: 1.15fr 1fr 1fr;
+    padding: 1.4vh 1.2vh;
+    gap: 1vh;
+  }
+  body.rotated-90 .tv-flag { width: 6.4vh; height: 4.4vh; border-radius: 0.9vh; }
+  body.rotated-90 .tv-code { font-size: 3.6vh; }
+  body.rotated-90 .tv-row.minor .tv-code { font-size: 2.8vh; }
+  body.rotated-90 .tv-cname { font-size: 1.65vh; }
+  body.rotated-90 .tv-delta { display: none; }
+  body.rotated-90 .tv-price {
+    font-size: 4.5vh;
+    min-width: 17vh;
+    padding: 1vh 1.5vh;
+    border-radius: 1.3vh;
+  }
+  body.rotated-90 .tv-row.minor .tv-price {
+    font-size: 3.4vh;
+    min-width: 15.5vh;
+    padding: 0.8vh 1.3vh;
+  }
+
+  body.rotated-90 .tv-ad-panel {
+    flex: 1;
+    padding: 2.4vh 2.6vh;
+    border-radius: 2.2vh;
+    gap: 1.6vh;
+    justify-content: space-between;
+  }
+  body.rotated-90 .ad-eyebrow { font-size: 1.5vh; padding: 0.7vh 1.5vh; }
+  body.rotated-90 .ad-slide-box h2 { font-size: 3.8vh; margin-bottom: 0.8vh; }
+  body.rotated-90 .ad-slide-box p { font-size: 1.95vh; }
+  body.rotated-90 .qr-card { padding: 1.8vh 2vh; gap: 2vh; border-radius: 1.8vh; }
+  body.rotated-90 .qr-box { width: 12.5vh; height: 12.5vh; padding: 0.9vh; border-radius: 1.2vh; }
+  body.rotated-90 .qr-info .domain { font-size: 3vh; }
+  body.rotated-90 .qr-info p { font-size: 1.7vh; }
+  body.rotated-90 .sponsor-slot { font-size: 1.65vh; padding: 1.4vh 1.8vh; border-radius: 1.4vh; }
+  body.rotated-90 .tv-footer { font-size: 1.55vh; padding: 1.2vh 2vh; border-radius: 1.5vh; }
 
   @media (max-width: 900px) {
     body:not(.mode-vertical) .tv-main { grid-template-columns: 1fr; }
@@ -786,10 +856,27 @@ function toggleFullscreen() {
   }
 }
 
-// URL query support: ?mode=vertical&theme=dark
+// Auto-hide bottom control ribbon & cursor after 3.5s of no mouse/remote/touch activity
+let idleTimer = null;
+function wakeControls() {
+  document.getElementById('tv-controls').classList.remove('hidden-bar');
+  document.body.classList.remove('idle-tv');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    document.getElementById('tv-controls').classList.add('hidden-bar');
+    document.body.classList.add('idle-tv');
+  }, 3500);
+}
+['mousemove', 'mousedown', 'touchstart', 'keydown', 'wheel'].forEach(ev => {
+  window.addEventListener(ev, wakeControls, { passive: true });
+});
+wakeControls();
+
+// URL query support: ?mode=vertical&theme=dark&rotate=1
 const params = new URLSearchParams(location.search);
 if (params.get('mode') === 'vertical') setOrientation('vertical');
 if (params.get('theme') === 'dark') toggleTheme();
+if (params.get('rotate') === '1') toggleRotate90();
 
 renderRows();
 </script>
