@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DovizKibris.com — Kıbrıs Canlı Döviz Kurları (USD, EUR, STG)</title>
+<meta property="og:title" content="DovizKibris.com — Yeni Web Sitesi Tasarım Prototipi" />
+<meta property="og:description" content="Kuzey Kıbrıs canlı USD, EUR, STG kurları, anlık döviz çevirici, 7 günlük grafik ve arşiv takvimi — interaktif prototip." />
+<meta property="og:image" content="https://ardalanea.github.io/dovizkibris-campaign/03_Feed_Poster_4x5/03_Feed_Poster_4x5.png" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F6FAFA;
+    --surface: #FFFFFF;
+    --surface-soft: #EEF6F6;
+    --ink: #0A1416;
+    --ink-2: #4A5E63;
+    --ink-3: #7A8F94;
+    --brand: #14C8C3;
+    --brand-dark: #0DA39E;
+    --brand-soft: rgba(20, 200, 195, 0.12);
+    --buy-bg: #E8FAF3;
+    --buy-ink: #0B7A53;
+    --sell-bg: #FEF0F0;
+    --sell-ink: #C53030;
+    --border: rgba(10, 20, 22, 0.08);
+    --shadow-sm: 0 2px 10px rgba(10, 20, 22, 0.04);
+    --shadow-md: 0 12px 32px rgba(10, 20, 22, 0.06);
+    --radius-lg: 22px;
+    --radius-md: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .num {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Concept Banner */
+  .concept-strip {
+    background: #0A1416;
+    color: rgba(255,255,255,0.86);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+  .concept-strip a {
+    color: #5CECE8;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .concept-strip a:hover { text-decoration: underline; }
+
+  /* Sticky Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(246, 250, 250, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .brand-mark {
+    background: var(--brand);
+    padding: 6px 12px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .brand-mark img {
+    height: 24px;
+    width: auto;
+    display: block;
+  }
+  .kktc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #E8FAF3;
+    color: #0B7A53;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  .lang-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .lang-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-toggle button.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Main Shell */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 20px 64px;
+  }
+
+  /* Top Hero Row */
+  .hero-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-bar h1 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .hero-bar h1 span { color: var(--brand-dark); }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+  .date-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .date-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .date-chip:hover { border-color: var(--brand); color: var(--ink); }
+  .date-chip.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .date-input {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Archive Notice */
+  .archive-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #FFF8E6;
+    border: 1px solid #F6D88C;
+    color: #7A5200;
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .archive-banner.show { display: flex; }
+  .archive-banner button {
+    border: none;
+    background: #0A1416;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Main 2-Column Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  /* Rate Cards */
+  .rates-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .rates-head {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    padding: 0 12px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .rates-head span:nth-child(2),
+  .rates-head span:nth-child(3) { text-align: right; }
+
+  .rate-row {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .rate-row:last-of-type { border-bottom: none; }
+  .rate-row:hover { background: var(--bg); }
+  .rate-row.selected { background: #EFFBFB; }
+
+  .curr-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .flag-box {
+    width: 42px;
+    height: 30px;
+    border-radius: 7px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.14);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .flag-box svg { width: 100%; height: 100%; display: block; }
+  .curr-code {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .curr-name {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .delta {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .delta.up { background: var(--buy-bg); color: var(--buy-ink); }
+  .delta.down { background: var(--sell-bg); color: var(--sell-ink); }
+
+  .price-cell { text-align: right; }
+  .price-pill {
+    display: inline-block;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 11px;
+    min-width: 96px;
+    text-align: center;
+  }
+  .price-pill.buy { background: var(--buy-bg); color: var(--buy-ink); }
+  .price-pill.sell { background: var(--sell-bg); color: var(--sell-ink); }
+
+  /* More Currencies Toggle */
+  .more-toggle {
+    width: 100%;
+    margin-top: 10px;
+    border: 1px dashed rgba(10, 20, 22, 0.16);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .more-toggle:hover { border-color: var(--brand); color: var(--ink); }
+  .extra-rates { display: none; margin-top: 6px; border-top: 1px solid var(--border); padding-top: 4px; }
+  .extra-rates.open { display: block; }
+
+  /* Action Bar under rates */
+  .share-bar {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1;
+    min-width: 150px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-radius: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-wa { background: #14C8C3; color: #062221; }
+  .btn-copy { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
+
+  /* Converter Card */
+  .converter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-title h2 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .mode-tabs {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-tabs button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mode-tabs button.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .conv-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .conv-box:focus-within { border-color: var(--brand); background: #FFFFFF; }
+  .conv-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .conv-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+  }
+  .conv-select {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .swap-wrap {
+    display: flex;
+    justify-content: center;
+    margin: -10px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .swap-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s;
+  }
+  .swap-btn:hover { transform: rotate(180deg); background: var(--brand-dark); }
+
+  .quick-amts {
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .q-amt {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .q-amt:hover { border-color: var(--brand); color: var(--ink); }
+
+  .conv-rate-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  /* 7-Day Trend Chart Card */
+  .lower-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 22px;
+    margin-top: 22px;
+  }
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .chart-svg-wrap {
+    margin-top: 12px;
+    background: var(--bg);
+    border-radius: 15px;
+    padding: 16px 14px 10px;
+    border: 1px solid var(--border);
+  }
+  .chart-svg-wrap svg { width: 100%; height: 155px; display: block; overflow: visible; }
+  .chart-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin-top: 8px;
+  }
+
+  /* PWA / Info Card */
+  .pwa-card {
+    background: linear-gradient(150deg, #0A1416 0%, #102B2D 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pwa-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #5CECE8;
+    background: rgba(20, 200, 195, 0.16);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .pwa-card h3 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: 21px;
+    line-height: 1.24;
+    margin-bottom: 8px;
+  }
+  .pwa-card p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.76);
+    line-height: 1.55;
+  }
+  .pwa-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+  }
+  .pwa-steps span {
+    background: rgba(255,255,255,0.08);
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  /* Disclaimer Footer */
+  .site-footer {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0A1416;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    opacity: 0;
+    transition: all 0.25s ease;
+    z-index: 999;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  @media (max-width: 900px) {
+    .workspace, .lower-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .container { padding: 18px 14px 48px; }
+    .header-inner { padding: 10px 14px; }
+    .kktc-pill { display: none; }
+    .brand-mark img { height: 21px; }
+    .live-pill { font-size: 11px; padding: 5px 9px; }
+    .rates-panel, .converter-card, .chart-card { padding: 15px; }
+    .rate-row { padding: 13px 6px; gap: 6px; }
+    .flag-box { width: 34px; height: 24px; }
+    .curr-code { font-size: 15.5px; }
+    .delta { display: none; }
+    .price-pill { font-size: 16.5px; padding: 6px 8px; min-width: 74px; }
+    .conv-input { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-strip">
+  <span>✨ DovizKibris.com — Interactive Website Redesign Prototype</span>
+  <a href="index.html">← Campaign Showcase (FA)</a>
+  <a href="en.html">Campaign Showcase (EN/TR)</a>
+</div>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark"><img src="_presentation_assets/DovizKibris_Logo.png" alt="DovizKibris.com" /></span>
+      <span class="kktc-pill">
+        <!-- Official KKTC Flag SVG -->
+        <svg width="20" height="14" viewBox="0 0 30 20" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.12);">
+          <rect width="30" height="20" fill="#FFFFFF"/>
+          <rect y="2" width="30" height="2" fill="#E30A17"/>
+          <rect y="16" width="30" height="2" fill="#E30A17"/>
+          <circle cx="13" cy="10" r="4" fill="#E30A17"/>
+          <circle cx="14.2" cy="10" r="3.2" fill="#FFFFFF"/>
+          <polygon points="18.2,10 19.6,10.5 18.7,11.7 18.7,10.2 17.5,9.3 19,9.3 19.5,7.9 20,9.3 21.5,9.3 20.3,10.2 20.8,11.6 19.5,10.7" fill="#E30A17" transform="translate(-1.2,0) scale(0.95)"/>
+        </svg>
+        KKTC Piyasası
+      </span>
+    </a>
+
+    <div class="header-right">
+      <span class="live-pill" id="live-pill"><span class="live-dot"></span><span id="live-label">CANLI · 24 Ara</span></span>
+      <div class="lang-toggle">
+        <button id="lang-tr" class="active" onclick="setSiteLang('tr')">TR</button>
+        <button id="lang-en" onclick="setSiteLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero-bar">
+    <div>
+      <h1 data-tr="Kıbrıs <span>Canlı Döviz</span> Kurları" data-en="North Cyprus <span>Live Exchange</span> Rates">Kıbrıs <span>Canlı Döviz</span> Kurları</h1>
+      <p class="hero-sub" data-tr="Anlık USD, EUR ve STG alış-satış fiyatları, 2 saniyede hesaplama ve geçmiş tarihli kur arşivi." data-en="Live USD, EUR & STG buy/sell rates, 2-second instant converter, and historical rate archive.">Anlık USD, EUR ve STG alış-satış fiyatları, 2 saniyede hesaplama ve geçmiş tarihli kur arşivi.</p>
+    </div>
+
+    <div class="date-controls">
+      <button class="date-chip active" data-preset="today" onclick="setDatePreset('today', this)" data-tr="Bugün" data-en="Today">Bugün</button>
+      <button class="date-chip" data-preset="yesterday" onclick="setDatePreset('yesterday', this)" data-tr="Dün" data-en="Yesterday">Dün</button>
+      <button class="date-chip" data-preset="week" onclick="setDatePreset('week', this)" data-tr="1 Hafta Önce" data-en="1 Week Ago">1 Hafta Önce</button>
+      <input type="date" id="archive-date" class="date-input" value="2026-12-24" max="2026-12-24" min="2025-01-01" onchange="onCustomDate(this.value)" aria-label="Arşiv Tarihi Seç" />
+    </div>
+  </div>
+
+  <div class="archive-banner" id="archive-banner">
+    <span id="archive-banner-text">📅 Arşiv Görünümü: 23 Aralık 2026 kurları gösteriliyor</span>
+    <button onclick="setDatePreset('today', document.querySelector('[data-preset=today]'))" data-tr="Bugüne Dön" data-en="Back to Today">Bugüne Dön</button>
+  </div>
+
+  <div class="workspace">
+    <!-- Left: Live Rates Board -->
+    <section class="rates-panel">
+      <div class="rates-head">
+        <span data-tr="Döviz" data-en="Currency">Döviz</span>
+        <span data-tr="Alış (TL)" data-en="Buy (TRY)">Alış (TL)</span>
+        <span data-tr="Satış (TL)" data-en="Sell (TRY)">Satış (TL)</span>
+      </div>
+
+      <div id="main-rates"></div>
+
+      <button class="more-toggle" id="more-btn" onclick="toggleExtraRates()" data-tr="Diğer Kurlar (CHF, AUD, CAD) ▾" data-en="Other Currencies (CHF, AUD, CAD) ▾">Diğer Kurlar (CHF, AUD, CAD) ▾</button>
+      <div class="extra-rates" id="extra-rates"></div>
+
+      <div class="share-bar">
+        <a class="btn btn-wa" id="wa-share-btn" href="#" target="_blank" rel="noopener">
+          <span data-tr="WhatsApp'ta Kurları Paylaş" data-en="Share Today's Rates on WhatsApp">WhatsApp'ta Kurları Paylaş</span>
+        </a>
+        <button class="btn btn-copy" onclick="copyRates()">
+          <span data-tr="Kurları Kopyala" data-en="Copy Rates">Kurları Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right: 2-Second Instant Converter -->
+    <aside class="converter-card">
+      <div class="card-title">
+        <h2 data-tr="Hızlı Döviz Çevirici" data-en="Instant Converter">Hızlı Döviz Çevirici</h2>
+        <div class="mode-tabs">
+          <button id="mode-buy" class="active" onclick="setConvMode('buy')" data-tr="Alış" data-en="Buy">Alış</button>
+          <button id="mode-sell" onclick="setConvMode('sell')" data-tr="Satış" data-en="Sell">Satış</button>
+        </div>
+      </div>
+
+      <div class="conv-box">
+        <div style="flex:1;">
+          <div class="conv-label" id="from-label">Miktar</div>
+          <input type="number" id="conv-amount" class="conv-input" value="100" min="0" step="any" oninput="recalc()" />
+        </div>
+        <select id="conv-curr" class="conv-select" onchange="onCurrencyChange()">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="STG" selected>STG</option>
+          <option value="CHF">CHF</option>
+          <option value="AUD">AUD</option>
+          <option value="CAD">CAD</option>
+        </select>
+      </div>
+
+      <div class="swap-wrap">
+        <button class="swap-btn" onclick="toggleDirection()" title="Yönü Değiştir" aria-label="Swap direction">⇅</button>
+      </div>
+
+      <div class="conv-box" style="background:#EFFBFB;border-color:rgba(20,200,195,0.35);">
+        <div style="flex:1;">
+          <div class="conv-label" id="to-label">Yaklaşık Karşılık</div>
+          <div class="conv-input num" id="conv-result" style="color:#0A1416;">6.565,00</div>
+        </div>
+        <span class="conv-select" id="to-unit" style="pointer-events:none;background:#FFFFFF;">TRY</span>
+      </div>
+
+      <div class="quick-amts">
+        <button class="q-amt" onclick="setQuickAmt(100)">100</button>
+        <button class="q-amt" onclick="setQuickAmt(500)">500</button>
+        <button class="q-amt" onclick="setQuickAmt(1000)">1.000</button>
+        <button class="q-amt" onclick="setQuickAmt(5000)">5.000</button>
+      </div>
+
+      <div class="conv-rate-note">
+        <span id="conv-rate-used">1 STG = 65.65 TL</span>
+        <span style="color:#0DA39E;font-weight:700;" data-tr="Anlık Hesaplama" data-en="Live Calculation">Anlık Hesaplama</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Lower Row: 7-Day Trend Chart + Home Screen Card -->
+  <div class="lower-grid">
+    <section class="chart-card">
+      <div class="card-title">
+        <h2 data-tr="7 Günlük Kur Grafiği" data-en="7-Day Rate Trend">7 Günlük Kur Grafiği</h2>
+        <div class="mode-tabs">
+          <button class="active" id="ch-USD" onclick="selectChart('USD')">USD</button>
+          <button id="ch-EUR" onclick="selectChart('EUR')">EUR</button>
+          <button id="ch-STG" onclick="selectChart('STG')">STG</button>
+        </div>
+      </div>
+      <div class="chart-svg-wrap">
+        <svg id="trend-svg" viewBox="0 0 560 155" preserveAspectRatio="none"></svg>
+        <div class="chart-foot" id="chart-labels"></div>
+      </div>
+    </section>
+
+    <aside class="pwa-card">
+      <div>
+        <span class="pwa-tag" data-tr="UYGULAMA İNDİRME YOK" data-en="NO APP DOWNLOAD NEEDED">UYGULAMA İNDİRME YOK</span>
+        <h3 data-tr="2 Saniyede Telefonunun Ana Ekranına Ekle" data-en="Add to Your Home Screen in 2 Seconds">2 Saniyede Telefonunun Ana Ekranına Ekle</h3>
+        <p data-tr="App Store veya Google Play'den yer kaplayan uygulama indirmeden DovizKibris.com'a tek dokunuşla ulaşın." data-en="Open DovizKibris.com in one tap without installing heavy apps from the App Store or Google Play.">App Store veya Google Play'den yer kaplayan uygulama indirmeden DovizKibris.com'a tek dokunuşla ulaşın.</p>
+      </div>
+      <div class="pwa-steps">
+        <span data-tr="1. Safari / Chrome'da Paylaş (↑) menüsüne dokun" data-en="1. Tap the Share (↑) menu in Safari or Chrome">1. Safari / Chrome'da Paylaş (↑) menüsüne dokun</span>
+        <span data-tr="2. «Ana Ekrana Ekle» seçeneğini seç" data-en="2. Select 'Add to Home Screen'">2. «Ana Ekrana Ekle» seçeneğini seç</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div><strong>DovizKibris.com</strong> — <span data-tr="Kıbrıs'taki En Güçlü Döviz Kuru Kaynağı" data-en="North Cyprus Live Currency Rate Reference">Kıbrıs'taki En Güçlü Döviz Kuru Kaynağı</span></div>
+    <div data-tr="Bu site yalnızca bilgilendirme amaçlıdır; alım-satım veya yatırım tavsiyesi sunmaz." data-en="Informational rate display only; no currency trading or financial advice.">Bu site yalnızca bilgilendirme amaçlıdır; alım-satım veya yatırım tavsiyesi sunmaz.</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast">Kurlar panoya kopyalandı ✓</div>
+
+<script>
+const FLAGS = {
+  USD: `<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#B22234"/><path d="M0,4.6h60M0,10.8h60M0,16.9h60M0,23.1h60M0,29.2h60M0,35.4h60" stroke="#FFF" stroke-width="3.1"/><rect width="26" height="21.5" fill="#3C3B6E"/><g fill="#FFF"><circle cx="5" cy="4.5" r="1.1"/><circle cx="10" cy="4.5" r="1.1"/><circle cx="15" cy="4.5" r="1.1"/><circle cx="20" cy="4.5" r="1.1"/><circle cx="7.5" cy="8.5" r="1.1"/><circle cx="12.5" cy="8.5" r="1.1"/><circle cx="17.5" cy="8.5" r="1.1"/><circle cx="5" cy="12.5" r="1.1"/><circle cx="10" cy="12.5" r="1.1"/><circle cx="15" cy="12.5" r="1.1"/><circle cx="20" cy="12.5" r="1.1"/><circle cx="7.5" cy="16.5" r="1.1"/><circle cx="12.5" cy="16.5" r="1.1"/><circle cx="17.5" cy="16.5" r="1.1"/></g></svg>`,
+  EUR: `<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#003399"/><g fill="#FFCC00" transform="translate(30,20)"><circle cx="0" cy="-12" r="1.6"/><circle cx="6" cy="-10.4" r="1.6"/><circle cx="10.4" cy="-6" r="1.6"/><circle cx="12" cy="0" r="1.6"/><circle cx="10.4" cy="6" r="1.6"/><circle cx="6" cy="10.4" r="1.6"/><circle cx="0" cy="12" r="1.6"/><circle cx="-6" cy="10.4" r="1.6"/><circle cx="-10.4" cy="6" r="1.6"/><circle cx="-12" cy="0" r="1.6"/><circle cx="-10.4" cy="-6" r="1.6"/><circle cx="-6" cy="-10.4" r="1.6"/></g></svg>`,
+  STG: `<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFF" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#FFF" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg>`,
+  CHF: `<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#D52B1E"/><rect x="26" y="9" width="8" height="22" fill="#FFF"/><rect x="19" y="16" width="22" height="8" fill="#FFF"/></svg>`,
+  AUD: `<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#00008B"/><path d="M0,0 L28,20 M28,0 L0,20" stroke="#FFF" stroke-width="3.5"/><path d="M14,0 V20 M0,10 H28" stroke="#FFF" stroke-width="5"/><path d="M14,0 V20 M0,10 H28" stroke="#E4002B" stroke-width="2.8"/><circle cx="14" cy="30" r="2.8" fill="#FFF"/><circle cx="44" cy="12" r="2" fill="#FFF"/><circle cx="50" cy="20" r="1.8" fill="#FFF"/><circle cx="43" cy="28" r="2" fill="#FFF"/><circle cx="37" cy="21" r="1.8" fill="#FFF"/></svg>`,
+  CAD: `<svg viewBox="0 0 60 40"><rect width="15" height="40" fill="#FF0000"/><rect x="15" width="30" height="40" fill="#FFFFFF"/><rect x="45" width="15" height="40" fill="#FF0000"/><polygon points="30,9 33,17 39,16 35,22 38,26 31,25 31,32 29,32 29,25 22,26 25,22 21,16 27,17" fill="#FF0000"/></svg>`
+};
+
+const DATASET = {
+  today: {
+    labelTr: "24 Aralık 2026",
+    labelEn: "Dec 24, 2026",
+    isArchive: false,
+    rates: [
+      { code: "USD", nameTr: "Amerikan Doları", nameEn: "US Dollar", buy: 51.35, sell: 51.65, delta: "+0.18%", up: true, main: true },
+      { code: "EUR", nameTr: "Euro", nameEn: "Euro", buy: 54.90, sell: 55.40, delta: "+0.12%", up: true, main: true },
+      { code: "STG", nameTr: "İngiliz Sterlini", nameEn: "British Pound", buy: 65.65, sell: 66.15, delta: "-0.05%", up: false, main: true },
+      { code: "CHF", nameTr: "İsviçre Frangı", nameEn: "Swiss Franc", buy: 58.10, sell: 58.75, delta: "+0.09%", up: true, main: false },
+      { code: "AUD", nameTr: "Avustralya Doları", nameEn: "Australian Dollar", buy: 33.40, sell: 34.05, delta: "-0.11%", up: false, main: false },
+      { code: "CAD", nameTr: "Kanada Doları", nameEn: "Canadian Dollar", buy: 36.75, sell: 37.35, delta: "+0.04%", up: true, main: false }
+    ]
+  },
+  yesterday: {
+    labelTr: "23 Aralık 2026",
+    labelEn: "Dec 23, 2026",
+    isArchive: true,
+    rates: [
+      { code: "USD", nameTr: "Amerikan Doları", nameEn: "US Dollar", buy: 51.25, sell: 51.55, delta: "+0.10%", up: true, main: true },
+      { code: "EUR", nameTr: "Euro", nameEn: "Euro", buy: 54.82, sell: 55.32, delta: "-0.04%", up: false, main: true },
+      { code: "STG", nameTr: "İngiliz Sterlini", nameEn: "British Pound", buy: 65.68, sell: 66.18, delta: "+0.14%", up: true, main: true },
+      { code: "CHF", nameTr: "İsviçre Frangı", nameEn: "Swiss Franc", buy: 58.04, sell: 58.69, delta: "+0.05%", up: true, main: false },
+      { code: "AUD", nameTr: "Avustralya Doları", nameEn: "Australian Dollar", buy: 33.44, sell: 34.09, delta: "+0.02%", up: true, main: false },
+      { code: "CAD", nameTr: "Kanada Doları", nameEn: "Canadian Dollar", buy: 36.73, sell: 37.33, delta: "-0.03%", up: false, main: false }
+    ]
+  },
+  week: {
+    labelTr: "17 Aralık 2026",
+    labelEn: "Dec 17, 2026",
+    isArchive: true,
+    rates: [
+      { code: "USD", nameTr: "Amerikan Doları", nameEn: "US Dollar", buy: 50.85, sell: 51.15, delta: "+0.22%", up: true, main: true },
+      { code: "EUR", nameTr: "Euro", nameEn: "Euro", buy: 54.35, sell: 54.85, delta: "+0.16%", up: true, main: true },
+      { code: "STG", nameTr: "İngiliz Sterlini", nameEn: "British Pound", buy: 65.10, sell: 65.60, delta: "+0.19%", up: true, main: true },
+      { code: "CHF", nameTr: "İsviçre Frangı", nameEn: "Swiss Franc", buy: 57.60, sell: 58.25, delta: "+0.11%", up: true, main: false },
+      { code: "AUD", nameTr: "Avustralya Doları", nameEn: "Australian Dollar", buy: 33.15, sell: 33.80, delta: "-0.08%", up: false, main: false },
+      { code: "CAD", nameTr: "Kanada Doları", nameEn: "Canadian Dollar", buy: 36.40, sell: 37.00, delta: "+0.06%", up: true, main: false }
+    ]
+  }
+};
+
+const TRENDS = {
+  USD: { days: ["18 Ara", "19 Ara", "20 Ara", "21 Ara", "22 Ara", "23 Ara", "24 Ara"], vals: [50.90, 51.02, 51.05, 51.12, 51.20, 51.25, 51.35] },
+  EUR: { days: ["18 Ara", "19 Ara", "20 Ara", "21 Ara", "22 Ara", "23 Ara", "24 Ara"], vals: [54.45, 54.58, 54.52, 54.70, 54.86, 54.82, 54.90] },
+  STG: { days: ["18 Ara", "19 Ara", "20 Ara", "21 Ara", "22 Ara", "23 Ara", "24 Ara"], vals: [65.20, 65.35, 65.42, 65.50, 65.62, 65.68, 65.65] }
+};
+
+let siteLang = 'tr';
+let activePreset = 'today';
+let currentRates = DATASET.today.rates;
+let convMode = 'buy';
+let toTry = true; // true: FOREIGN -> TRY, false: TRY -> FOREIGN
+let selectedChart = 'USD';
+
+function renderRates() {
+  const mainEl = document.getElementById('main-rates');
+  const extraEl = document.getElementById('extra-rates');
+  const selCode = document.getElementById('conv-curr').value;
+
+  const rowHtml = r => `
+    <div class="rate-row ${r.code === selCode ? 'selected' : ''}" onclick="pickRate('${r.code}')">
+      <div class="curr-id">
+        <div class="flag-box">${FLAGS[r.code]}</div>
+        <div>
+          <div class="curr-code">${r.code} <span class="delta ${r.up ? 'up' : 'down'}">${r.up ? '▲' : '▼'} ${r.delta}</span></div>
+          <div class="curr-name">${siteLang === 'tr' ? r.nameTr : r.nameEn}</div>
+        </div>
+      </div>
+      <div class="price-cell"><span class="price-pill buy num">${r.buy.toFixed(2)}</span></div>
+      <div class="price-cell"><span class="price-pill sell num">${r.sell.toFixed(2)}</span></div>
+    </div>
+  `;
+
+  mainEl.innerHTML = currentRates.filter(r => r.main).map(rowHtml).join('');
+  extraEl.innerHTML = currentRates.filter(r => !r.main).map(rowHtml).join('');
+  updateWhatsAppLink();
+}
+
+function pickRate(code) {
+  document.getElementById('conv-curr').value = code;
+  if (['USD', 'EUR', 'STG'].includes(code)) selectChart(code);
+  renderRates();
+  recalc();
+}
+
+function toggleExtraRates() {
+  const el = document.getElementById('extra-rates');
+  const open = el.classList.toggle('open');
+  const btn = document.getElementById('more-btn');
+  btn.textContent = siteLang === 'tr'
+    ? (open ? 'Diğer Kurları Gizle ▴' : 'Diğer Kurlar (CHF, AUD, CAD) ▾')
+    : (open ? 'Hide Other Currencies ▴' : 'Other Currencies (CHF, AUD, CAD) ▾');
+}
+
+function setConvMode(mode) {
+  convMode = mode;
+  document.getElementById('mode-buy').classList.toggle('active', mode === 'buy');
+  document.getElementById('mode-sell').classList.toggle('active', mode === 'sell');
+  recalc();
+}
+
+function toggleDirection() {
+  toTry = !toTry;
+  recalc();
+}
+
+function setQuickAmt(val) {
+  document.getElementById('conv-amount').value = val;
+  recalc();
+}
+
+function onCurrencyChange() {
+  renderRates();
+  recalc();
+}
+
+function recalc() {
+  const amt = parseFloat(document.getElementById('conv-amount').value) || 0;
+  const code = document.getElementById('conv-curr').value;
+  const item = currentRates.find(r => r.code === code) || currentRates[0];
+  const rate = convMode === 'buy' ? item.buy : item.sell;
+
+  const res = toTry ? amt * rate : (rate > 0 ? amt / rate : 0);
+  document.getElementById('conv-result').textContent = res.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('to-unit').textContent = toTry ? 'TRY' : code;
+  document.getElementById('from-label').textContent = siteLang === 'tr'
+    ? (toTry ? `${code} Miktarı` : 'TRY Miktarı')
+    : (toTry ? `${code} Amount` : 'TRY Amount');
+  document.getElementById('to-label').textContent = siteLang === 'tr'
+    ? (toTry ? 'TL Karşılığı' : `${code} Karşılığı`)
+    : (toTry ? 'TRY Equivalent' : `${code} Equivalent`);
+  document.getElementById('conv-rate-used').textContent = `1 ${code} = ${rate.toFixed(2)} TL (${convMode === 'buy' ? (siteLang === 'tr' ? 'Alış' : 'Buy') : (siteLang === 'tr' ? 'Satış' : 'Sell')})`;
+}
+
+function setDatePreset(preset, btn) {
+  activePreset = preset;
+  document.querySelectorAll('.date-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const ds = DATASET[preset];
+  currentRates = ds.rates;
+  const dateMap = { today: '2026-12-24', yesterday: '2026-12-23', week: '2026-12-17' };
+  document.getElementById('archive-date').value = dateMap[preset];
+  updateArchiveBanner(ds.isArchive, siteLang === 'tr' ? ds.labelTr : ds.labelEn);
+  renderRates();
+  recalc();
+}
+
+function onCustomDate(val) {
+  if (!val) return;
+  document.querySelectorAll('.date-chip').forEach(c => c.classList.remove('active'));
+  if (val === '2026-12-24') {
+    setDatePreset('today', document.querySelector('[data-preset=today]'));
+    return;
+  }
+  // Deterministic realistic historical variation for prototype demo
+  const seed = val.split('-').reduce((a, b) => a + parseInt(b, 10), 0);
+  const shift = ((seed % 15) - 10) * 0.06;
+  currentRates = DATASET.today.rates.map(r => ({
+    ...r,
+    buy: +(r.buy + shift).toFixed(2),
+    sell: +(r.sell + shift).toFixed(2)
+  }));
+  updateArchiveBanner(true, val);
+  renderRates();
+  recalc();
+}
+
+function updateArchiveBanner(isArchive, label) {
+  const b = document.getElementById('archive-banner');
+  b.classList.toggle('show', isArchive);
+  document.getElementById('archive-banner-text').textContent = siteLang === 'tr'
+    ? `📅 Arşiv Görünümü: ${label} tarihli KKTC kurları gösteriliyor`
+    : `📅 Archive View: Showing North Cyprus rates for ${label}`;
+  document.getElementById('live-label').textContent = isArchive
+    ? (siteLang === 'tr' ? `ARŞİV · ${label}` : `ARCHIVE · ${label}`)
+    : (siteLang === 'tr' ? 'CANLI · 24 Ara' : 'LIVE · Dec 24');
+}
+
+function selectChart(code) {
+  selectedChart = code;
+  ['USD', 'EUR', 'STG'].forEach(c => document.getElementById('ch-' + c).classList.toggle('active', c === code));
+  const t = TRENDS[code];
+  const min = Math.min(...t.vals) - 0.12;
+  const max = Math.max(...t.vals) + 0.12;
+  const w = 560, h = 130, pad = 22;
+  const pts = t.vals.map((v, i) => {
+    const x = pad + (i * (w - pad * 2)) / (t.vals.length - 1);
+    const y = h - ((v - min) / (max - min)) * (h - 28) - 12;
+    return { x, y, v };
+  });
+  const line = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const area = `${line} L${pts[pts.length - 1].x.toFixed(1)},${h} L${pts[0].x.toFixed(1)},${h} Z`;
+
+  document.getElementById('trend-svg').innerHTML = `
+    <defs>
+      <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#14C8C3" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#14C8C3" stop-opacity="0.0"/>
+      </linearGradient>
+    </defs>
+    <path d="${area}" fill="url(#gArea)"/>
+    <path d="${line}" fill="none" stroke="#0DA39E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map(p => `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.8" fill="#FFFFFF" stroke="#0DA39E" stroke-width="2.6"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0A1416" font-family="Space Grotesk, sans-serif">${p.v.toFixed(2)}</text>
+    `).join('')}
+  `;
+  document.getElementById('chart-labels').innerHTML = t.days.map(d => `<span>${d}</span>`).join('');
+}
+
+function getSummaryText() {
+  const u = currentRates[0], e = currentRates[1], s = currentRates[2];
+  return `💱 KKTC Güncel Döviz Kurları (DovizKibris.com)\n🇺🇸 USD: ${u.buy.toFixed(2)} / ${u.sell.toFixed(2)}\n🇪🇺 EUR: ${e.buy.toFixed(2)} / ${e.sell.toFixed(2)}\n🇬🇧 STG: ${s.buy.toFixed(2)} / ${s.sell.toFixed(2)}\n🌐 https://dovizkibris.com`;
+}
+
+function updateWhatsAppLink() {
+  document.getElementById('wa-share-btn').href = 'https://wa.me/?text=' + encodeURIComponent(getSummaryText());
+}
+
+function copyRates() {
+  navigator.clipboard?.writeText(getSummaryText()).catch(() => {});
+  const t = document.getElementById('toast');
+  t.textContent = siteLang === 'tr' ? 'Kurlar panoya kopyalandı ✓' : 'Rates copied to clipboard ✓';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function setSiteLang(lang) {
+  siteLang = lang;
+  document.getElementById('lang-tr').classList.toggle('active', lang === 'tr');
+  document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('[data-tr][data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val.includes('<span>')) el.innerHTML = val;
+    else el.textContent = val;
+  });
+  renderRates();
+  recalc();
+}
+
+renderRates();
+recalc();
+selectChart('USD');
+</script>
+</body>
+</html>
