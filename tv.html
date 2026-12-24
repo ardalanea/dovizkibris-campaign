@@ -119,12 +119,14 @@
   /* ===================== HORIZONTAL 16:9 TV MODE ===================== */
   .tv-board {
     width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: clamp(16px, 2vw, 30px);
-    gap: clamp(14px, 1.5vw, 22px);
+    padding: clamp(12px, 2vw, 30px);
+    gap: clamp(12px, 1.5vw, 22px);
     background: var(--bg);
+    overflow-x: hidden;
   }
 
   /* Top TV Header */
@@ -310,20 +312,21 @@
   .tv-delta.up { background: var(--buy-bg); color: var(--buy-ink); }
   .tv-delta.down { background: var(--sell-bg); color: var(--sell-ink); }
 
-  .tv-price-wrap { text-align: center; }
+  .tv-price-wrap { text-align: center; min-width: 0; }
   .tv-price {
     display: inline-block;
-    font-size: clamp(28px, 3vw, 48px);
+    font-size: clamp(24px, 2.8vw, 48px);
     font-weight: 700;
-    padding: clamp(7px, 0.7vw, 12px) clamp(12px, 1.3vw, 22px);
+    padding: clamp(7px, 0.7vw, 12px) clamp(10px, 1.2vw, 22px);
     border-radius: 14px;
-    min-width: clamp(120px, 10.5vw, 185px);
+    width: min(100%, clamp(110px, 10.5vw, 190px));
+    min-width: 0;
     text-align: center;
     line-height: 1.05;
   }
   .tv-row.minor .tv-price {
-    font-size: clamp(22px, 2.2vw, 34px);
-    min-width: clamp(110px, 9.5vw, 165px);
+    font-size: clamp(20px, 2.1vw, 34px);
+    width: min(100%, clamp(100px, 9.5vw, 168px));
   }
   .tv-price.buy { background: var(--buy-bg); color: var(--buy-ink); }
   .tv-price.sell { background: var(--sell-bg); color: var(--sell-ink); }
@@ -699,9 +702,128 @@
   body.rotated-90 .sponsor-slot { font-size: 1.65vh; padding: 1.4vh 1.8vh; border-radius: 1.4vh; }
   body.rotated-90 .tv-footer { font-size: 1.55vh; padding: 1.2vh 2vh; border-radius: 1.5vh; }
 
-  @media (max-width: 900px) {
-    body:not(.mode-vertical) .tv-main { grid-template-columns: 1fr; }
-    body:not(.mode-vertical) .tv-header { flex-direction: column; align-items: stretch; }
+  /* Tablet & Laptop-Narrow (<= 1100px) */
+  @media (max-width: 1100px) {
+    body:not(.mode-vertical):not(.rotated-90) .tv-main {
+      grid-template-columns: 1fr;
+    }
+    body:not(.mode-vertical):not(.rotated-90) .tv-header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    body:not(.mode-vertical):not(.rotated-90) .tv-brand-group {
+      justify-content: space-between;
+    }
+    body:not(.mode-vertical):not(.rotated-90) .tv-clock-group {
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    body:not(.mode-vertical):not(.rotated-90) .ad-video-stage {
+      max-height: 360px;
+    }
+  }
+
+  /* Phones (<= 680px — small 320px to large 430px+ phones) */
+  @media (max-width: 680px) {
+    body:not(.rotated-90) .tv-board {
+      padding: 10px;
+      gap: 10px;
+    }
+    body:not(.rotated-90) .tv-header {
+      padding: 12px 14px;
+      border-radius: 16px;
+      gap: 10px;
+    }
+    body:not(.rotated-90) .tv-logo-pill {
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+    body:not(.rotated-90) .tv-logo-pill img { height: 22px; }
+    body:not(.rotated-90) .tv-title-block h1 { font-size: 16px; gap: 6px !important; }
+    body:not(.rotated-90) .tv-title-block h1 svg { width: 22px; height: 15px; }
+    body:not(.rotated-90) .tv-title-block p { font-size: 11px; }
+    body:not(.rotated-90) .tv-live-badge { font-size: 11px; padding: 5px 10px; }
+    body:not(.rotated-90) .tv-time .clock { font-size: 20px; }
+    body:not(.rotated-90) .tv-time .date { font-size: 11px; }
+
+    body:not(.rotated-90) .tv-rates-card {
+      padding: 12px 10px;
+      border-radius: 18px;
+    }
+    body:not(.rotated-90) .tv-table-head {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      padding: 0 8px 8px;
+      gap: 6px;
+      font-size: 10.5px;
+    }
+    body:not(.rotated-90) .tv-rows { gap: 7px; padding-top: 8px; }
+    body:not(.rotated-90) .tv-row {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      padding: 10px 8px;
+      gap: 6px;
+      border-radius: 12px;
+    }
+    body:not(.rotated-90) .tv-curr { gap: 8px; min-width: 0; }
+    body:not(.rotated-90) .tv-flag { width: 32px; height: 22px; border-radius: 5px; }
+    body:not(.rotated-90) .tv-code { font-size: 15.5px; }
+    body:not(.rotated-90) .tv-row.minor .tv-code { font-size: 14.5px; }
+    body:not(.rotated-90) .tv-cname {
+      font-size: 10.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body:not(.rotated-90) .tv-delta { display: none; }
+    body:not(.rotated-90) .tv-price,
+    body:not(.rotated-90) .tv-row.minor .tv-price {
+      width: 100%;
+      min-width: 0;
+      font-size: clamp(15px, 4.3vw, 19px);
+      padding: 7px 4px;
+      border-radius: 9px;
+    }
+
+    body:not(.rotated-90) .tv-ad-panel {
+      padding: 16px 14px;
+      border-radius: 18px;
+      gap: 14px;
+    }
+    body:not(.rotated-90) .ad-billboard-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    body:not(.rotated-90) .ad-slide-box { min-height: auto; }
+    body:not(.rotated-90) .ad-slide-box h2 { font-size: 20px; margin-bottom: 6px; }
+    body:not(.rotated-90) .ad-slide-box p { font-size: 13px; }
+    body:not(.rotated-90) .ad-video-stage {
+      max-height: 310px;
+    }
+    body:not(.rotated-90) .ad-phone-frame {
+      height: 300px;
+      width: auto;
+      border-radius: 22px;
+      padding: 6px;
+    }
+    body:not(.rotated-90) .ad-phone-frame video { border-radius: 16px; }
+    body:not(.rotated-90) .qr-card { padding: 12px; gap: 12px; }
+    body:not(.rotated-90) .qr-box { width: 72px; height: 72px; padding: 5px; }
+    body:not(.rotated-90) .qr-info .domain { font-size: 17px; }
+    body:not(.rotated-90) .qr-info p { font-size: 11.5px; }
+    body:not(.rotated-90) .sponsor-slot {
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 11.5px;
+      padding: 10px 12px;
+    }
+    body:not(.rotated-90) .tv-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 12px;
+      gap: 8px;
+      font-size: 11.5px;
+    }
   }
 </style>
 </head>
