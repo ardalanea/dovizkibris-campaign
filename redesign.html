@@ -97,16 +97,24 @@
   }
   .brand-mark {
     background: var(--brand);
-    padding: 6px 12px;
-    border-radius: 11px;
+    padding: 7px 14px;
+    border-radius: 12px;
     display: inline-flex;
     align-items: center;
   }
   .brand-mark img {
-    height: 24px;
+    height: 28px;
     width: auto;
     display: block;
   }
+  .header-domain {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .header-domain span { color: var(--brand-dark); }
   .kktc-pill {
     display: inline-flex;
     align-items: center;
@@ -300,15 +308,16 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 10px;
-    padding: 16px 12px;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.15s;
-    border-radius: 14px;
+    padding: 15px 12px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    transition: all 0.16s;
+    border-radius: 15px;
     cursor: pointer;
   }
-  .rate-row:last-of-type { border-bottom: none; }
-  .rate-row:hover { background: var(--bg); }
-  .rate-row.selected { background: #EFFBFB; }
+  .rate-row:hover { border-color: rgba(20, 200, 195, 0.45); background: #FFFFFF; }
+  .rate-row.selected { background: #ECFBFB; border-color: var(--brand); box-shadow: 0 4px 16px rgba(20, 200, 195, 0.12); }
 
   .curr-id {
     display: flex;
@@ -544,6 +553,76 @@
     color: var(--ink-2);
   }
 
+  /* Cross-Rates (Parite) Strip */
+  .parity-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .parity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .parity-pair {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+  .parity-sub {
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .parity-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    text-align: right;
+  }
+  .parity-chg {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--buy-ink);
+    text-align: right;
+    margin-top: 3px;
+  }
+
+  /* 7-Day Chart Stats Row */
+  .chart-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .cstat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+  .cstat-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-3);
+  }
+  .cstat-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+
   /* 7-Day Trend Chart Card */
   .lower-grid {
     display: grid;
@@ -657,19 +736,25 @@
     .workspace, .lower-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
-    .container { padding: 18px 14px 48px; }
-    .header-inner { padding: 10px 14px; }
-    .kktc-pill { display: none; }
+    .container { padding: 16px 12px 48px; }
+    .header-inner { padding: 10px 12px; gap: 8px; }
+    .kktc-pill, .header-domain { display: none; }
+    .brand-mark { padding: 6px 10px; }
     .brand-mark img { height: 21px; }
-    .live-pill { font-size: 11px; padding: 5px 9px; }
-    .rates-panel, .converter-card, .chart-card { padding: 15px; }
-    .rates-head { padding: 0 6px 10px; gap: 6px; }
-    .rate-row { padding: 13px 6px; gap: 6px; }
-    .flag-box { width: 34px; height: 24px; }
-    .curr-code { font-size: 15.5px; }
+    .live-pill { font-size: 10.5px; padding: 5px 8px; }
+    .rates-panel, .converter-card, .chart-card { padding: 14px 12px; }
+    .rates-head { padding: 0 8px 10px; gap: 6px; font-size: 10.5px; }
+    .rate-row { padding: 11px 8px; gap: 6px; }
+    .flag-box { width: 32px; height: 22px; }
+    .curr-code { font-size: 15px; }
+    .curr-name { font-size: 11px; }
     .delta { display: none; }
-    .price-pill { font-size: 16.5px; padding: 6px 8px; min-width: 74px; }
+    .price-pill { font-size: 16px; padding: 6px 6px; min-width: 0; width: 100%; }
     .conv-input { font-size: 22px; }
+    .parity-strip { grid-template-columns: 1fr; gap: 10px; }
+    .chart-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .cstat { padding: 8px; }
+    .cstat-val { font-size: 14px; }
   }
 </style>
 </head>
@@ -685,6 +770,7 @@
   <div class="header-inner">
     <a href="#" class="brand">
       <span class="brand-mark"><img src="_presentation_assets/DovizKibris_Logo.png" alt="DovizKibris.com" /></span>
+      <span class="header-domain">dovizkibris<span>.com</span></span>
       <span class="kktc-pill">
         <!-- Official KKTC Flag SVG -->
         <svg width="20" height="14" viewBox="0 0 30 20" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.12);">
@@ -805,6 +891,40 @@
     </aside>
   </div>
 
+  <!-- Cross-Rates (Parite) Strip -->
+  <section class="parity-strip" aria-label="Çapraz Kurlar">
+    <div class="parity-card">
+      <div>
+        <div class="parity-pair">EUR / USD</div>
+        <div class="parity-sub" data-tr="Euro / Dolar Paritesi" data-en="Euro / US Dollar">Euro / Dolar Paritesi</div>
+      </div>
+      <div>
+        <div class="parity-val num">1.072</div>
+        <div class="parity-chg">▲ +0.14%</div>
+      </div>
+    </div>
+    <div class="parity-card">
+      <div>
+        <div class="parity-pair">STG / USD</div>
+        <div class="parity-sub" data-tr="Sterlin / Dolar Paritesi" data-en="Pound / US Dollar">Sterlin / Dolar Paritesi</div>
+      </div>
+      <div>
+        <div class="parity-val num">1.280</div>
+        <div class="parity-chg">▲ +0.09%</div>
+      </div>
+    </div>
+    <div class="parity-card">
+      <div>
+        <div class="parity-pair">STG / EUR</div>
+        <div class="parity-sub" data-tr="Sterlin / Euro Paritesi" data-en="Pound / Euro">Sterlin / Euro Paritesi</div>
+      </div>
+      <div>
+        <div class="parity-val num">1.195</div>
+        <div class="parity-chg">▲ +0.05%</div>
+      </div>
+    </div>
+  </section>
+
   <!-- Lower Row: 7-Day Trend Chart + Home Screen Card -->
   <div class="lower-grid">
     <section class="chart-card">
@@ -820,6 +940,7 @@
         <svg id="trend-svg" viewBox="0 0 560 155" preserveAspectRatio="none"></svg>
         <div class="chart-foot" id="chart-labels"></div>
       </div>
+      <div class="chart-stats" id="chart-stats"></div>
     </section>
 
     <aside class="pwa-card">
@@ -1062,6 +1183,13 @@ function selectChart(code) {
     `).join('')}
   `;
   document.getElementById('chart-labels').innerHTML = t.days.map(d => `<span>${d}</span>`).join('');
+  const lo = Math.min(...t.vals), hi = Math.max(...t.vals);
+  const diffPct = (((t.vals[t.vals.length - 1] - t.vals[0]) / t.vals[0]) * 100).toFixed(2);
+  document.getElementById('chart-stats').innerHTML = `
+    <div class="cstat"><div class="cstat-lbl">${siteLang === 'tr' ? '7 Gün En Düşük' : '7D Low'}</div><div class="cstat-val">${lo.toFixed(2)} TL</div></div>
+    <div class="cstat"><div class="cstat-lbl">${siteLang === 'tr' ? '7 Gün En Yüksek' : '7D High'}</div><div class="cstat-val">${hi.toFixed(2)} TL</div></div>
+    <div class="cstat"><div class="cstat-lbl">${siteLang === 'tr' ? 'Haftalık Değişim' : '7D Change'}</div><div class="cstat-val" style="color:var(--buy-ink);">+${diffPct}%</div></div>
+  `;
 }
 
 function getSummaryText() {
