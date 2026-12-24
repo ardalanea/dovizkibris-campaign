@@ -214,12 +214,12 @@
     margin-top: 4px;
   }
 
-  /* Main Split Grid (Horizontal 16:9) */
+  /* Main Split Grid (Horizontal 16:9 — Option 3: 52% Tight Rate Table + 48% Big Video/Ad Billboard) */
   .tv-main {
     flex: 1;
     display: grid;
-    grid-template-columns: 1.95fr 1fr;
-    gap: clamp(14px, 1.6vw, 24px);
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(16px, 1.6vw, 24px);
     min-height: 0;
   }
 
@@ -228,17 +228,17 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 24px;
-    padding: clamp(14px, 1.5vw, 24px);
+    padding: clamp(16px, 1.5vw, 24px);
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
   }
   .tv-table-head {
     display: grid;
-    grid-template-columns: 1.45fr 1fr 1fr;
-    padding: 0 16px 12px;
+    grid-template-columns: 1.08fr 1fr 1fr;
+    padding: 0 14px 12px;
     border-bottom: 2px solid var(--border);
-    font-size: clamp(12px, 1vw, 16px);
+    font-size: clamp(12px, 0.95vw, 15px);
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -251,31 +251,33 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: clamp(8px, 0.8vw, 12px);
+    padding-top: 12px;
   }
   .tv-row {
+    flex: 1;
     display: grid;
-    grid-template-columns: 1.45fr 1fr 1fr;
+    grid-template-columns: 1.08fr 1fr 1fr;
     align-items: center;
-    padding: clamp(10px, 1vw, 16px) 16px;
-    border-bottom: 1px solid var(--border);
-    gap: 12px;
+    padding: clamp(8px, 0.9vw, 14px) 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    gap: 10px;
   }
-  .tv-row:last-child { border-bottom: none; }
   .tv-row.major {
     background: var(--surface-2);
-    border-radius: 16px;
-    margin-top: 8px;
-    border-bottom: none;
+    border-color: rgba(20, 200, 195, 0.22);
+    flex: 1.25;
   }
   .tv-curr {
     display: flex;
     align-items: center;
-    gap: clamp(12px, 1.2vw, 18px);
+    gap: clamp(10px, 1vw, 16px);
   }
   .tv-flag {
-    width: clamp(46px, 4vw, 66px);
-    height: clamp(32px, 2.8vw, 46px);
+    width: clamp(46px, 3.8vw, 64px);
+    height: clamp(32px, 2.6vw, 44px);
     border-radius: 9px;
     overflow: hidden;
     flex-shrink: 0;
@@ -285,23 +287,23 @@
   .tv-flag svg { width: 100%; height: 100%; display: block; }
   .tv-code {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(22px, 2.2vw, 36px);
+    font-size: clamp(22px, 2.2vw, 34px);
     font-weight: 700;
     line-height: 1.05;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
-  .tv-row.minor .tv-code { font-size: clamp(18px, 1.6vw, 26px); }
+  .tv-row.minor .tv-code { font-size: clamp(18px, 1.7vw, 26px); }
   .tv-cname {
-    font-size: clamp(12px, 1vw, 16px);
+    font-size: clamp(12px, 0.95vw, 15px);
     color: var(--ink-2);
     font-weight: 600;
   }
   .tv-delta {
-    font-size: clamp(11px, 0.85vw, 13px);
+    font-size: clamp(10.5px, 0.78vw, 12.5px);
     font-weight: 800;
-    padding: 3px 9px;
+    padding: 3px 8px;
     border-radius: 999px;
   }
   .tv-delta.up { background: var(--buy-bg); color: var(--buy-ink); }
@@ -310,22 +312,22 @@
   .tv-price-wrap { text-align: right; }
   .tv-price {
     display: inline-block;
-    font-size: clamp(26px, 2.9vw, 46px);
+    font-size: clamp(28px, 3vw, 48px);
     font-weight: 700;
-    padding: clamp(6px, 0.7vw, 11px) clamp(14px, 1.5vw, 24px);
+    padding: clamp(7px, 0.7vw, 12px) clamp(12px, 1.3vw, 22px);
     border-radius: 14px;
-    min-width: clamp(120px, 11vw, 190px);
+    min-width: clamp(120px, 10.5vw, 185px);
     text-align: center;
     line-height: 1.05;
   }
   .tv-row.minor .tv-price {
-    font-size: clamp(20px, 2vw, 32px);
-    min-width: clamp(105px, 9.5vw, 160px);
+    font-size: clamp(22px, 2.2vw, 34px);
+    min-width: clamp(110px, 9.5vw, 165px);
   }
   .tv-price.buy { background: var(--buy-bg); color: var(--buy-ink); }
   .tv-price.sell { background: var(--sell-bg); color: var(--sell-ink); }
 
-  /* Right Advertisement & Branding Column */
+  /* Right Advertisement & Video Billboard Column (48%) */
   .tv-ad-panel {
     background: var(--ad-bg);
     color: var(--ad-ink);
@@ -335,9 +337,56 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
     position: relative;
     overflow: hidden;
+  }
+  .ad-billboard-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(16px, 1.6vw, 24px);
+    align-items: center;
+    min-height: 0;
+  }
+  .ad-copy-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    height: 100%;
+  }
+  .ad-video-stage {
+    height: 100%;
+    max-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ad-phone-frame {
+    height: 100%;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    background: #061012;
+    border-radius: 28px;
+    padding: 8px;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.45), inset 0 0 0 1.5px rgba(255,255,255,0.16);
+    overflow: hidden;
+  }
+  .ad-phone-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 21px;
+    display: block;
+  }
+  body.mode-vertical .ad-billboard-grid,
+  body.rotated-90 .ad-billboard-grid {
+    grid-template-columns: 1fr;
+  }
+  body.mode-vertical .ad-video-stage,
+  body.rotated-90 .ad-video-stage {
+    display: none;
   }
   .tv-ad-panel::before {
     content: "";
@@ -701,27 +750,38 @@
         <div class="tv-rows" id="tv-rows"></div>
       </section>
 
-      <!-- DovizKibris Brand & Advertisement Panel -->
+      <!-- DovizKibris Brand & Live Video Advertisement Billboard (48%) -->
       <aside class="tv-ad-panel">
-        <div>
-          <span class="ad-eyebrow">⚡ DOVIZKIBRIS.COM</span>
-          <div class="ad-slide-box">
-            <h2 id="ad-title">Canlı Kurlar <span>Artık Cebinde.</span></h2>
-            <p id="ad-desc">Uygulama indirmeden, telefonunun tarayıcısından 2 saniyede Kıbrıs'ın güncel USD, EUR ve STG kurlarını takip et.</p>
-            <div class="ad-dots" id="ad-dots">
-              <div class="ad-dot active"></div>
-              <div class="ad-dot"></div>
-              <div class="ad-dot"></div>
+        <div class="ad-billboard-grid">
+          <div class="ad-copy-col">
+            <div>
+              <span class="ad-eyebrow">⚡ DOVIZKIBRIS.COM</span>
+              <div class="ad-slide-box">
+                <h2 id="ad-title">Canlı Kurlar <span>Artık Cebinde.</span></h2>
+                <p id="ad-desc">Uygulama indirmeden, telefonunun tarayıcısından 2 saniyede Kıbrıs'ın güncel USD, EUR ve STG kurlarını takip et.</p>
+                <div class="ad-dots" id="ad-dots">
+                  <div class="ad-dot active"></div>
+                  <div class="ad-dot"></div>
+                  <div class="ad-dot"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-card">
+              <div class="qr-box" id="qr-container" aria-label="dovizkibris.com QR"></div>
+              <div class="qr-info">
+                <div class="domain">dovizkibris.com</div>
+                <p>Kameranı okut, canlı kurları ve geçmiş tarihli kur arşivini telefonunda hemen aç.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="qr-card">
-          <!-- Clean crisp decorative/scannable-style QR SVG pointing to dovizkibris.com -->
-          <div class="qr-box" id="qr-container" aria-label="dovizkibris.com QR"></div>
-          <div class="qr-info">
-            <div class="domain">dovizkibris.com</div>
-            <p>Kameranı okut, canlı kurları ve geçmiş tarihli kur arşivini telefonunda hemen aç.</p>
+          <div class="ad-video-stage">
+            <div class="ad-phone-frame">
+              <video id="tv-promo-video" autoplay muted playsinline poster="01_Hero_Reel/01_Hero_Reel_Cover.png">
+                <source src="02_Fast_12s_Video_Ad/02_Fast_12s_Hook_Ad_9x16.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </div>
 
@@ -818,6 +878,22 @@ function tickClock() {
 }
 tickClock();
 setInterval(tickClock, 1000);
+
+// Cycle silent looping promo videos inside the TV Billboard
+const TV_PLAYLIST = [
+  "02_Fast_12s_Video_Ad/02_Fast_12s_Hook_Ad_9x16.mp4",
+  "10_Video_BentoGrid_12s/09_BentoGrid_Lifestyle_9x16.mp4",
+  "11_Video_DailyFlash_10s/10_DailyRateFlash_9x16.mp4"
+];
+let tvVidIdx = 0;
+const tvVid = document.getElementById('tv-promo-video');
+if (tvVid) {
+  tvVid.addEventListener('ended', () => {
+    tvVidIdx = (tvVidIdx + 1) % TV_PLAYLIST.length;
+    tvVid.src = TV_PLAYLIST[tvVidIdx];
+    tvVid.play().catch(() => {});
+  });
+}
 
 // Rotate Ad Slides every 6s
 let adIdx = 0;
