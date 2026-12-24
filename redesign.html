@@ -283,6 +283,7 @@
   .rates-head {
     display: grid;
     grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 10px;
     padding: 0 12px 10px;
     border-bottom: 1px solid var(--border);
     font-size: 11.5px;
@@ -292,7 +293,7 @@
     color: var(--ink-3);
   }
   .rates-head span:nth-child(2),
-  .rates-head span:nth-child(3) { text-align: right; }
+  .rates-head span:nth-child(3) { text-align: center; }
 
   .rate-row {
     display: grid;
@@ -347,7 +348,7 @@
   .delta.up { background: var(--buy-bg); color: var(--buy-ink); }
   .delta.down { background: var(--sell-bg); color: var(--sell-ink); }
 
-  .price-cell { text-align: right; }
+  .price-cell { text-align: center; }
   .price-pill {
     display: inline-block;
     font-size: 21px;
@@ -662,6 +663,7 @@
     .brand-mark img { height: 21px; }
     .live-pill { font-size: 11px; padding: 5px 9px; }
     .rates-panel, .converter-card, .chart-card { padding: 15px; }
+    .rates-head { padding: 0 6px 10px; gap: 6px; }
     .rate-row { padding: 13px 6px; gap: 6px; }
     .flag-box { width: 34px; height: 24px; }
     .curr-code { font-size: 15.5px; }
