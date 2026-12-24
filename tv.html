@@ -235,7 +235,7 @@
   }
   .tv-table-head {
     display: grid;
-    grid-template-columns: 1.08fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
     padding: 0 16px 12px;
     border-bottom: 2px solid var(--border);
@@ -258,7 +258,7 @@
   .tv-row {
     flex: 1;
     display: grid;
-    grid-template-columns: 1.08fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     padding: clamp(8px, 0.9vw, 14px) 16px;
     border-radius: 16px;
@@ -655,12 +655,13 @@
     border-radius: 2.2vh;
   }
   body.rotated-90 .tv-table-head {
-    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
     font-size: 1.65vh;
     padding: 0 1.2vh 1.1vh;
+    gap: 1vh;
   }
   body.rotated-90 .tv-row {
-    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
     padding: 1.4vh 1.2vh;
     gap: 1vh;
   }
