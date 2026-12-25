@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DovizKibris.com — گزارش فنی و بررسی سئو گوگل</title>
+<meta property="og:title" content="گزارش فنی و بررسی سئو سایت DovizKibris.com" />
+<meta property="og:description" content="بررسی دقیق فنی: چرا سایت DovizKibris.com در نتایج گوگل (حتی صفحه ۵) دیده نمی‌شود و چه خطاهای فنی مانع ایندکس آن شده است." />
+<meta property="og:type" content="article" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  @font-face {
+    font-family: 'IRANYekan';
+    src: url('_presentation_assets/IRANYekanRegularFaNum.ttf') format('truetype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'IRANYekan';
+    src: url('_presentation_assets/IRANYekanBoldFaNum.ttf') format('truetype');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'IRANYekan';
+    src: url('_presentation_assets/IRANYekanExtraBoldFaNum.ttf') format('truetype');
+    font-weight: 800;
+  }
+
+  :root {
+    --bg: #F6FAFA;
+    --surface: #FFFFFF;
+    --ink: #0A1416;
+    --ink-2: #4A5E63;
+    --ink-3: #7A8F94;
+    --brand: #14C8C3;
+    --brand-dark: #0DA39E;
+    --crit-bg: #FEF0F0;
+    --crit-ink: #C52B2B;
+    --crit-border: #FBCACA;
+    --warn-bg: #FFF8E6;
+    --warn-ink: #9A6700;
+    --warn-border: #F5DC9B;
+    --ok-bg: #E8FAF3;
+    --ok-ink: #0B7A53;
+    --border: rgba(10, 20, 22, 0.08);
+    --shadow: 0 10px 30px rgba(10, 20, 22, 0.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="fa"] body {
+    font-family: 'IRANYekan', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.8;
+  }
+  html[lang="en"] body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+
+  .code-ltr {
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 250, 250, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-pill {
+    background: var(--brand);
+    padding: 6px 12px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .brand-pill img { height: 24px; width: auto; display: block; }
+  .report-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    direction: ltr;
+  }
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: 'IRANYekan', 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .lang-switch button.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Container */
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+
+  /* Hero Card */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--crit-bg);
+    color: var(--crit-ink);
+    border: 1px solid var(--crit-border);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero-card h1 {
+    font-size: clamp(24px, 3.2vw, 36px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hero-card .lead {
+    font-size: 15.5px;
+    color: var(--ink-2);
+    max-width: 780px;
+  }
+
+  /* KPI Scorecard Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .kpi.crit {
+    background: var(--crit-bg);
+    border-color: var(--crit-border);
+  }
+  .kpi-val {
+    font-family: 'Space Grotesk', 'IRANYekan', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--crit-ink);
+    line-height: 1.15;
+  }
+  .kpi-lbl {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 6px;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+
+  /* Live Evidence Terminal Box */
+  .evidence-card {
+    background: #0A1416;
+    color: #E8F4F4;
+    border-radius: 22px;
+    padding: 26px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .ev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .ev-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .ev-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5CECE8;
+    background: rgba(20, 200, 195, 0.16);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .code-block {
+    background: #060D0F;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-x: auto;
+  }
+  .c-key { color: #5CECE8; font-weight: 700; }
+  .c-bad { color: #FF7B89; font-weight: 700; }
+  .c-dim { color: #8BA3A8; }
+
+  /* Section Title */
+  .sec-title {
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 800;
+    margin: 34px 0 16px;
+  }
+
+  /* Issue Cards */
+  .issues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .issue-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .issue-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .issue-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .num-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sev {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .sev.crit { background: var(--crit-bg); color: var(--crit-ink); border: 1px solid var(--crit-border); }
+  .sev.high { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .issue-body {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+  .issue-impact {
+    background: var(--bg);
+    border-radius: 11px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .issue-impact strong { color: var(--crit-ink); }
+
+  /* UX Grid */
+  .ux-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .ux-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .ux-card h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
+  .ux-card p { font-size: 13.5px; color: var(--ink-2); }
+
+  /* Summary Fix Checklist */
+  .fix-card {
+    background: var(--surface);
+    border: 1.5px solid rgba(20, 200, 195, 0.4);
+    border-radius: 22px;
+    padding: 26px;
+    margin-top: 28px;
+    box-shadow: var(--shadow);
+  }
+  .fix-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+  .fix-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .fix-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .fix-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .ux-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .container { padding: 18px 14px 48px; }
+    .topbar-inner { padding: 10px 14px; }
+    .report-tag { display: none; }
+    .hero-card, .evidence-card, .issue-card, .fix-card { padding: 18px; }
+    .kpi-val { font-size: 22px; }
+    .code-block { font-size: 11.5px; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-pill"><img src="_presentation_assets/DovizKibris_Logo.png" alt="DovizKibris.com" /></span>
+      <span class="report-tag" data-fa="گزارش فنی و بررسی سئو" data-en="Technical &amp; SEO Audit Report">گزارش فنی و بررسی سئو</span>
+    </div>
+    <div class="lang-switch">
+      <button id="btn-fa" class="active" onclick="setLang('fa')">فارسی</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO SUMMARY -->
+  <section class="hero-card">
+    <div class="status-pill" data-fa="⚠️ وضعیت دیده‌شدن در گوگل: بحرانی (خارج از نتایج جستجو)" data-en="⚠️ Google Visibility Status: Critical (Not Ranking)">
+      ⚠️ وضعیت دیده‌شدن در گوگل: بحرانی (خارج از نتایج جستجو)
+    </div>
+    <h1 data-fa="چرا سایت DovizKibris.com حتی در صفحه ۵ گوگل هم دیده نمی‌شود؟" data-en="Why DovizKibris.com Does Not Appear Even on Page 5 of Google">
+      چرا سایت DovizKibris.com حتی در صفحه ۵ گوگل هم دیده نمی‌شود؟
+    </h1>
+    <p class="lead" data-fa="بررسی مستقیم کدهای زنده، وضعیت ایندکس گوگل و ساختار فنی سایت نشان می‌دهد که ۷ خطای اساسی باعث شده ربات‌های گوگل این سایت را به‌عنوان یک صفحه خالی و بی‌محتوا تشخیص دهند و در جستجوهای ارز قبرس شمالی هیچ جایگاهی به آن ندهند." data-en="A direct live technical inspection of dovizkibris.com, its Google indexing status, and server HTML revealed 7 critical issues causing Google's crawler to treat the website as an empty page with zero ranking authority for North Cyprus currency searches.">
+      بررسی مستقیم کدهای زنده، وضعیت ایندکس گوگل و ساختار فنی سایت نشان می‌دهد که ۷ خطای اساسی باعث شده ربات‌های گوگل این سایت را به‌عنوان یک صفحه خالی و بی‌محتوا تشخیص دهند و در جستجوهای ارز قبرس شمالی هیچ جایگاهی به آن ندهند.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi crit">
+        <div class="kpi-val">0</div>
+        <div class="kpi-lbl" data-fa="صفحه ایندکس‌شده در گوگل" data-en="Indexed Pages on Google">صفحه ایندکس‌شده در گوگل</div>
+        <div class="kpi-sub" data-fa="بررسی site:dovizkibris.com" data-en="site:dovizkibris.com check">بررسی site:dovizkibris.com</div>
+      </div>
+      <div class="kpi crit">
+        <div class="kpi-val" data-fa="خالی" data-en="Empty">خالی</div>
+        <div class="kpi-lbl" data-fa="جدول نرخ در HTML سرور" data-en="Server HTML Rate Table">جدول نرخ در HTML سرور</div>
+        <div class="kpi-sub" data-fa='خروجی فعلی: "No items."' data-en='Outputs: "No items."'>خروجی فعلی: "No items."</div>
+      </div>
+      <div class="kpi crit">
+        <div class="kpi-val">404</div>
+        <div class="kpi-lbl" data-fa="نقشه سایت (Sitemap)" data-en="XML Sitemap">نقشه سایت (Sitemap)</div>
+        <div class="kpi-sub" data-fa="robots.txt نیز کاملاً خالی است" data-en="robots.txt is also blank">robots.txt نیز کاملاً خالی است</div>
+      </div>
+      <div class="kpi crit">
+        <div class="kpi-val">0</div>
+        <div class="kpi-lbl" data-fa="تگ‌های سئو و پیش‌نمایش" data-en="SEO &amp; Social Meta Tags">تگ‌های سئو و پیش‌نمایش</div>
+        <div class="kpi-sub" data-fa="بدون Description و OpenGraph" data-en="No Description or OG tags">بدون Description و OpenGraph</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE CODE PROOF -->
+  <section class="evidence-card">
+    <div class="ev-head">
+      <h2 data-fa="مدرک فنی زنده: ربات گوگل امروز دقیقاً چه چیزی از سایت می‌بیند؟" data-en="Live Technical Evidence: What Googlebot Actually Sees Today">
+        مدرک فنی زنده: ربات گوگل امروز دقیقاً چه چیزی از سایت می‌بیند؟
+      </h2>
+      <span class="ev-badge">LIVE INSPECTION · dovizkibris.com</span>
+    </div>
+    <div class="code-block code-ltr">
+      <div><span class="c-key">HTML &lt;title&gt;:</span> <span class="c-bad">" doviz kibris"</span> <span class="c-dim">(lowercase, stray leading space, zero keywords)</span></div>
+      <div><span class="c-key">Visible Server HTML:</span> <span class="c-bad">"Date: 2026-12-24 alış Satış No items."</span> <span class="c-dim">(NO USD, EUR, or STG numbers!)</span></div>
+      <div><span class="c-key">/sitemap.xml:</span> <span class="c-bad">HTTP 404 — Page not found</span></div>
+      <div><span class="c-key">/robots.txt:</span> <span class="c-bad">(empty file)</span></div>
+      <div><span class="c-key">Meta Description / OG:</span> <span class="c-bad">Missing (0 tags found)</span></div>
+      <div><span class="c-key">Hidden CMS Text (__NUXT_DATA__):</span> <span class="c-bad">"Crypto Doviz: Your Gateway to the Future of Digital Currency!"</span></div>
+    </div>
+  </section>
+
+  <!-- 7 CRITICAL ISSUES -->
+  <h2 class="sec-title" data-fa="۷ خطای اصلی که مانع نمایش سایت در گوگل شده است" data-en="7 Critical Issues Blocking Google Search Rankings">
+    ۷ خطای اصلی که مانع نمایش سایت در گوگل شده است
+  </h2>
+
+  <div class="issues-list">
+    <article class="issue-card">
+      <div class="issue-top">
+        <div class="issue-num"><span class="num-dot">1</span><span data-fa='ربات گوگل به‌جای نرخ ارز، عبارت «No items.» را می‌بیند' data-en='Googlebot Sees "No items." Instead of Live Currency Rates'>ربات گوگل به‌جای نرخ ارز، عبارت «No items.» را می‌بیند</span></div>
+        <span class="sev crit" data-fa="بحرانی" data-en="CRITICAL">بحرانی</span>
+      </div>
+      <p class="issue-body" data-fa="سایت فعلی با Nuxt ساخته شده اما نرخ‌های دلار، یورو و پوند را تنها پس از اجرا شدن جاوااسکریپت در مرورگر کاربر بارگذاری می‌کند. در کد اولیه‌ای که سرور به گوگل می‌دهد، هیچ عددی وجود ندارد و فقط متن «alış Satış No items.» ارسال می‌شود." data-en="The current Nuxt website only loads USD, EUR, and STG rates client-side after JavaScript runs. In the initial HTML sent by the server to search engines, zero currency numbers exist — only 'alış Satış No items.'">
+        سایت فعلی با Nuxt ساخته شده اما نرخ‌های دلار، یورو و پوند را تنها پس از اجرا شدن جاوااسکریپت در مرورگر کاربر بارگذاری می‌کند. در کد اولیه‌ای که سرور به گوگل می‌دهد، هیچ عددی وجود ندارد و فقط متن «alış Satış No items.» ارسال می‌شود.
+      </p>
+      <div class="issue-impact" data-fa="<strong>تأثیر:</strong> گوگل صفحه را فاقد محتوای ارزشمند تشخیص می‌دهد و رتبه نمی‌دهد. حتی سیستم‌های بررسی خودکار تبلیغات نیز به همین دلیل سایت را خالی تشخیص داده و تبلیغات را رد می‌کنند." data-en="<strong>Impact:</strong> Google treats the page as thin/empty content and refuses to rank it. Automated ad-review crawlers also reject ads pointing to the site because they detect no rates.">
+        <strong>تأثیر:</strong> گوگل صفحه را فاقد محتوای ارزشمند تشخیص می‌دهد و رتبه نمی‌دهد. حتی سیستم‌های بررسی خودکار تبلیغات نیز به همین دلیل سایت را خالی تشخیص داده و تبلیغات را رد می‌کنند.
+      </div>
+    </article>
+
+    <article class="issue-card">
+      <div class="issue-top">
+        <div class="issue-num"><span class="num-dot">2</span><span data-fa='عنوان صفحه (Title Tag) ناقص و بدون کلمه کلیدی است' data-en='Broken Page Title With Zero Search Keywords'>عنوان صفحه (Title Tag) ناقص و بدون کلمه کلیدی است</span></div>
+        <span class="sev crit" data-fa="بحرانی" data-en="CRITICAL">بحرانی</span>
+      </div>
+      <p class="issue-body" data-fa='عنوان فعلی سایت دقیقاً عبارت « doviz kibris» (با حروف کوچک و یک فاصله اضافه در ابتدا) است. هیچ اشاره‌ای به «Kıbrıs Canlı Döviz Kurları»، «KKTC»، «Dolar»، «Euro» یا «Sterlin» در عنوان نشده است.' data-en='The HTML <title> tag is literally " doviz kibris" (all lowercase with a leading space). It contains zero search terms such as Kıbrıs, KKTC, Canlı Döviz Kurları, Dolar, Euro, or Sterlin.'>
+        عنوان فعلی سایت دقیقاً عبارت « doviz kibris» (با حروف کوچک و یک فاصله اضافه در ابتدا) است. هیچ اشاره‌ای به «Kıbrıs Canlı Döviz Kurları»، «KKTC»، «Dolar»، «Euro» یا «Sterlin» در عنوان نشده است.
+      </p>
+      <div class="issue-impact" data-fa="<strong>تأثیر:</strong> تگ Title مهم‌ترین سیگنال سئوی داخلی برای گوگل است. بدون کلمات کلیدی در عنوان، گوگل سایت را برای جستجوهای نرخ ارز قبرس شمالی نشان نمی‌دهد." data-en="<strong>Impact:</strong> The <title> tag is Google's #1 on-page ranking signal. Without target keywords, Google cannot match the site to North Cyprus exchange-rate queries.">
+        <strong>تأثیر:</strong> تگ Title مهم‌ترین سیگنال سئوی داخلی برای گوگل است. بدون کلمات کلیدی در عنوان، گوگل سایت را برای جستجوهای نرخ ارز قبرس شمالی نشان نمی‌دهد.
+      </div>
+    </article>
+
+    <article class="issue-card">
+      <div class="issue-top">
+        <div class="issue-num"><span class="num-dot">3</span><span data-fa="نبود کامل Meta Description و تگ‌های شبکه‌های اجتماعی (Open Graph)" data-en="Missing Meta Description &amp; Social Preview Tags (Open Graph)">نبود کامل Meta Description و تگ‌های شبکه‌های اجتماعی (Open Graph)</span></div>
+        <span class="sev crit" data-fa="بحرانی" data-en="CRITICAL">بحرانی</span>
+      </div>
+      <p class="issue-body" data-fa="در کد سایت هیچ تگ توضیحی (Meta Description) برای گوگل و هیچ تگ og:title / og:image برای واتساپ، اینستاگرام و فیسبوک تعریف نشده است." data-en="The site has zero <meta name='description'> tags for Google snippets and zero Open Graph (og:title, og:description, og:image) tags for WhatsApp, Instagram, or Facebook.">
+        در کد سایت هیچ تگ توضیحی (Meta Description) برای گوگل و هیچ تگ og:title / og:image برای واتساپ، اینستاگرام و فیسبوک تعریف نشده است.
+      </p>
+      <div class="issue-impact" data-fa="<strong>تأثیر:</strong> هم نرخ کلیک (CTR) در گوگل بسیار پایین می‌آید و هم هنگام ارسال لینک سایت در واتساپ، هیچ تصویر یا کارت حرفه‌ای نمایش داده نمی‌شود." data-en="<strong>Impact:</strong> Hurts click-through rate in Google results and makes shared WhatsApp/Facebook links look like plain, untrusted text.">
+        <strong>تأثیر:</strong> هم نرخ کلیک (CTR) در گوگل بسیار پایین می‌آید و هم هنگام ارسال لینک سایت در واتساپ، هیچ تصویر یا کارت حرفه‌ای نمایش داده نمی‌شود.
+      </div>
+    </article>
+
+    <article class="issue-card">
+      <div class="issue-top">
+        <div class="issue-num"><span class="num-dot">4</span><span data-fa="خطای 404 در Sitemap و خالی بودن فایل robots.txt" data-en="Missing Sitemap (404) &amp; Empty robots.txt">خطای 404 در Sitemap و خالی بودن فایل robots.txt</span></div>
+        <span class="sev crit" data-fa="بحرانی" data-en="CRITICAL">بحرانی</span>
+      </div>
+      <p class="issue-body" data-fa="آدرس /sitemap.xml خطای 404 برمی‌گرداند و فایل /robots.txt هیچ دستوری برای موتورهای جستجو ندارد." data-en="https://dovizkibris.com/sitemap.xml returns 404 Page Not Found, and /robots.txt is completely empty.">
+        آدرس /sitemap.xml خطای 404 برمی‌گرداند و فایل /robots.txt هیچ دستوری برای موتورهای جستجو ندارد.
+      </p>
+      <div class="issue-impact" data-fa="<strong>تأثیر:</strong> موتورهای جستجو هیچ نقشه‌ای برای خزیدن و بروزرسانی روزانه صفحات سایت ندارند." data-en="<strong>Impact:</strong> Search engines have no crawl map or guidance on how frequently rates update.">
+        <strong>تأثیر:</strong> موتورهای جستجو هیچ نقشه‌ای برای خزیدن و بروزرسانی روزانه صفحات سایت ندارند.
+      </div>
+    </article>
+
+    <article class="issue-card">
+      <div class="issue-top">
+        <div class="issue-num"><span class="num-dot">5</span><span data-fa='وجود متن پنهان «Crypto Doviz» داخل کد زنده سایت' data-en='Leftover "Crypto Doviz" Text Hidden Inside Live Page Code'>وجود متن پنهان «Crypto Doviz» داخل کد زنده سایت</span></div>
+        <span class="sev high" data-fa="ریسک بالا" data-en="HIGH RISK">ریسک بالا</span>
+      </div>
+      <p class="issue-body" data-fa='در داده‌های خروجی سرور سایت (__NUXT_DATA__) همچنان یک متن قدیمی با عنوان «Crypto Doviz: Your Gateway to the Future of Digital Currency!» باقی مانده است.' data-en='Inside the live server payload (__NUXT_DATA__), leftover CMS text reads: "Crypto Doviz: Your Gateway to the Future of Digital Currency!"'>
+        در داده‌های خروجی سرور سایت (__NUXT_DATA__) همچنان یک متن قدیمی با عنوان «Crypto Doviz: Your Gateway to the Future of Digital Currency!» باقی مانده است.
+      </p>
+      <div class="issue-impact" data-fa="<strong>تأثیر:</strong> موضوع سایت را برای گوگل گمراه می‌کند و ریسک جدی مسدود شدن یا رد شدن تبلیغات در گوگل و متا به‌عنوان «صرافی رمزارز (Crypto)» را ایجاد می‌کند." data-en="<strong>Impact:</strong> Confuses Google's topic classification and risks triggering strict cryptocurrency compliance restrictions on Google Ads and Meta Ads.">
+        <strong>تأثیر:</strong> موضوع سایت را برای گوگل گمراه می‌کند و ریسک جدی مسدود شدن یا رد شدن تبلیغات در گوگل و متا به‌عنوان «صرافی رمزارز (Crypto)» را ایجاد می‌کند.
+      </div>
+    </article>
+
+    <article class="issue-card">
+      <div class="issue-top">
+        <div class="issue-num"><span class="num-dot">6</span><span data-fa="ساختار تک‌صفحه‌ای (عدم پوشش کلمات کلیدی شهرها، ارزها و زبان انگلیسی)" data-en="Single-Page Structure (Zero Currency, City, or English SEO Coverage)">ساختار تک‌صفحه‌ای (عدم پوشش کلمات کلیدی شهرها، ارزها و زبان انگلیسی)</span></div>
+        <span class="sev high" data-fa="ریسک بالا" data-en="HIGH">ریسک بالا</span>
+      </div>
+      <p class="issue-body" data-fa="سایت فقط یک آدرس اصلی (/) دارد. در حالی که رقبای محلی (بانک‌ها و صرافی‌های قبرس شمالی) صفحات اختصاصی برای هر ارز و جستجو دارند، DovizKibris هیچ صفحه اختصاصی برای جستجوهایی مثل «kıbrıs sterlin kuru»، «girne döviz»، «lefkoşa döviz» یا نسخه انگلیسی (north cyprus exchange rate) ندارد." data-en="The entire domain consists of one root URL (/). Unlike local competitors with dedicated indexed pages, there are no dedicated pages targeting high-volume queries such as kıbrıs sterlin kuru, girne döviz, lefkoşa döviz, or English expat/student searches (north cyprus exchange rate).">
+        سایت فقط یک آدرس اصلی (/) دارد. در حالی که رقبای محلی (بانک‌ها و صرافی‌های قبرس شمالی) صفحات اختصاصی برای هر ارز و جستجو دارند، DovizKibris هیچ صفحه اختصاصی برای جستجوهایی مثل «kıbrıs sterlin kuru»، «girne döviz»، «lefkoşa döviz» یا نسخه انگلیسی (north cyprus exchange rate) ندارد.
+      </p>
+      <div class="issue-impact" data-fa="<strong>تأثیر:</strong> از دست رفتن بخش بزرگی از جستجوهای روزانه ساکنان، دانشجویان بین‌المللی، گردشگران و مهاجران انگلیسی‌زبان در قبرس شمالی." data-en="<strong>Impact:</strong> Misses the majority of daily searches from local residents, international university students, tourists, and English-speaking expats in North Cyprus.">
+        <strong>تأثیر:</strong> از دست رفتن بخش بزرگی از جستجوهای روزانه ساکنان، دانشجویان بین‌المللی، گردشگران و مهاجران انگلیسی‌زبان در قبرس شمالی.
+      </div>
+    </article>
+
+    <article class="issue-card">
+      <div class="issue-top">
+        <div class="issue-num"><span class="num-dot">7</span><span data-fa="ضعف در تجربه کاربری (UX) و عدم بازگشت روزانه کاربران" data-en="User Experience &amp; Daily Retention Gaps">ضعف در تجربه کاربری (UX) و عدم بازگشت روزانه کاربران</span></div>
+        <span class="sev high" data-fa="مهم" data-en="HIGH">مهم</span>
+      </div>
+      <p class="issue-body" data-fa="کاربر پس از دیدن نرخ بلافاصله سایت را می‌بندد تا ماشین‌حساب گوشی خود را باز کند (زمان ماندگاری بسیار پایین = سیگنال منفی برای گوگل). علاوه بر این، ابزارهای کاربردی که باعث بازگشت روزانه و اشتراک‌گذاری رایگان می‌شوند در سایت وجود ندارد." data-en="Visitors check a rate and immediately leave to open their phone's calculator (very short dwell time, a negative engagement signal for Google). Key utility features that turn one-time visitors into daily bookmarks are missing.">
+        کاربر پس از دیدن نرخ بلافاصله سایت را می‌بندد تا ماشین‌حساب گوشی خود را باز کند (زمان ماندگاری بسیار پایین = سیگنال منفی برای گوگل). علاوه بر این، ابزارهای کاربردی که باعث بازگشت روزانه و اشتراک‌گذاری رایگان می‌شوند در سایت وجود ندارد.
+      </p>
+      <div class="issue-impact" data-fa="<strong>تأثیر:</strong> حتی اگر کاربری وارد سایت شود، دلیلی برای ذخیره کردن سایت یا ارسال آن برای دوستانش ندارد و ترافیک تکرارشونده شکل نمی‌گیرد." data-en="<strong>Impact:</strong> Even when users land on the site, they have little reason to bookmark it or share it, preventing organic repeat traffic.">
+        <strong>تأثیر:</strong> حتی اگر کاربری وارد سایت شود، دلیلی برای ذخیره کردن سایت یا ارسال آن برای دوستانش ندارد و ترافیک تکرارشونده شکل نمی‌گیرد.
+      </div>
+    </article>
+  </div>
+
+  <!-- UX GAPS -->
+  <h2 class="sec-title" data-fa="کمبودهای کلیدی در تجربه کاربری و نمایشگرهای اداری" data-en="Key Missing User Experience &amp; Office Display Features">
+    کمبودهای کلیدی در تجربه کاربری و نمایشگرهای اداری
+  </h2>
+  <div class="ux-grid">
+    <div class="ux-card">
+      <h3 data-fa="نبود ماشین‌حساب تبدیل ارز آنی" data-en="No Built-In Currency Converter">نبود ماشین‌حساب تبدیل ارز آنی</h3>
+      <p data-fa="کاربران برای محاسبه مبلغ (مثلاً ۱۰۰ پوند به لیر) مجبور به خروج از سایت می‌شوند." data-en="Visitors leave the site immediately to calculate amounts in their phone's calculator app.">کاربران برای محاسبه مبلغ (مثلاً ۱۰۰ پوند به لیر) مجبور به خروج از سایت می‌شوند.</p>
+    </div>
+    <div class="ux-card">
+      <h3 data-fa="نبود نمودار ۷ روزه و نرخ‌های متقاطع (پاریته)" data-en="No 7-Day Trend Chart or Cross-Rates">نبود نمودار ۷ روزه و نرخ‌های متقاطع (پاریته)</h3>
+      <p data-fa="بدون نمایش درصد تغییر روزانه، روند هفتگی و پاریته‌های EUR/USD و STG/USD، سایت عمق اطلاعاتی کافی ندارد." data-en="Without daily change percentages, 7-day trends, or EUR/USD &amp; STG/USD parities, the page lacks market context.">بدون نمایش درصد تغییر روزانه، روند هفتگی و پاریته‌های EUR/USD و STG/USD، سایت عمق اطلاعاتی کافی ندارد.</p>
+    </div>
+    <div class="ux-card">
+      <h3 data-fa="نبود دکمه اشتراک‌گذاری واتساپ و نصب روی صفحه اصلی (PWA)" data-en="No 1-Tap WhatsApp Share or Home-Screen Install (PWA)">نبود دکمه اشتراک‌گذاری واتساپ و نصب روی صفحه اصلی (PWA)</h3>
+      <p data-fa="نرخ‌های روزانه قابلیت اشتراک‌گذاری سریع در گروه‌های واتساپ قبرس شمالی را ندارند." data-en="Users cannot share today's formatted rates to WhatsApp in one tap or pin the site like an app.">نرخ‌های روزانه قابلیت اشتراک‌گذاری سریع در گروه‌های واتساپ قبرس شمالی را ندارند.</p>
+    </div>
+    <div class="ux-card">
+      <h3 data-fa="نبود حالت اختصاصی تلویزیون اداری (افقی و عمودی)" data-en="No Dedicated Office TV Mode (Landscape &amp; Portrait)">نبود حالت اختصاصی تلویزیون اداری (افقی و عمودی)</h3>
+      <p data-fa="دفاتری که سایت را روی تلویزیون افقی (16:9) یا عمودی (9:16) نمایش می‌دهند، با ظاهر معمولی وب روبرو می‌شوند و برند DovizKibris و QR کد از فاصله دور دیده نمی‌شود." data-en="Offices displaying the site on wall-mounted horizontal (16:9) or rotated vertical (9:16) TVs see a regular desktop webpage instead of a distance-readable board with clear branding and QR code.">دفاتری که سایت را روی تلویزیون افقی (16:9) یا عمودی (9:16) نمایش می‌دهند، با ظاهر معمولی وب روبرو می‌شوند و برند DovizKibris و QR کد از فاصله دور دیده نمی‌شود.</p>
+    </div>
+  </div>
+
+  <!-- PURE TECHNICAL CHECKLIST -->
+  <section class="fix-card">
+    <h2 data-fa="خلاصه اقدامات فنی لازم برای ورود به صفحه اول گوگل" data-en="Summary of Technical Fixes Required to Rank on Google">
+      خلاصه اقدامات فنی لازم برای ورود به صفحه اول گوگل
+    </h2>
+    <ul class="fix-list">
+      <li><span class="fix-check">✓</span><span data-fa="فعال‌سازی رندر سمت سرور (SSR) تا نرخ‌های واقعی USD، EUR و STG در HTML اولیه برای گوگل قابل خواندن باشند." data-en="Enable Server-Side Rendering (SSR) so live USD, EUR, and STG rates appear in the initial HTML instead of 'No items.'">فعال‌سازی رندر سمت سرور (SSR) تا نرخ‌های واقعی USD، EUR و STG در HTML اولیه برای گوگل قابل خواندن باشند.</span></li>
+      <li><span class="fix-check">✓</span><span data-fa="تنظیم دقیق تگ Title، Meta Description، Open Graph و داده‌های ساختاریافته (Schema.org)." data-en="Implement proper SEO <title>, <meta name='description'>, Open Graph tags, and Schema.org structured data.">تنظیم دقیق تگ Title، Meta Description، Open Graph و داده‌های ساختاریافته (Schema.org).</span></li>
+      <li><span class="fix-check">✓</span><span data-fa="ساخت فایل‌های استاندارد sitemap.xml و robots.txt و ثبت رسمی دامنه در Google Search Console." data-en="Generate valid /sitemap.xml and /robots.txt files and verify/submit the domain in Google Search Console.">ساخت فایل‌های استاندارد sitemap.xml و robots.txt و ثبت رسمی دامنه در Google Search Console.</span></li>
+      <li><span class="fix-check">✓</span><span data-fa="حذف کامل متن قدیمی «Crypto Doviz» از پنل مدیریت محتوا (CMS) برای رفع ریسک‌های گوگل و متا." data-en="Delete the leftover 'Crypto Doviz' text from the backend CMS to prevent compliance misclassification.">حذف کامل متن قدیمی «Crypto Doviz» از پنل مدیریت محتوا (CMS) برای رفع ریسک‌های گوگل و متا.</span></li>
+      <li><span class="fix-check">✓</span><span data-fa="ایجاد صفحات اختصاصی سئو (ترکی و انگلیسی) و افزودن ابزارهای حفظ کاربر (تبدیل ارز، نمودار ۷ روزه، آرشیو و حالت TV)." data-en="Create dedicated Turkish &amp; English SEO landing pages plus retention utilities (converter, 7-day trend chart, archive calendar, and TV display modes).">ایجاد صفحات اختصاصی سئو (ترکی و انگلیسی) و افزودن ابزارهای حفظ کاربر (تبدیل ارز، نمودار ۷ روزه، آرشیو و حالت TV).</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div><strong>DovizKibris.com</strong> — <span data-fa="گزارش فنی وضعیت فعلی وب‌سایت و سئو" data-en="Objective Technical &amp; SEO Audit Report">گزارش فنی وضعیت فعلی وب‌سایت و سئو</span></div>
+    <div data-fa="تاریخ بررسی: ۲۵ دسامبر ۲۰۲۶" data-en="Audit Date: December 25, 2026">تاریخ بررسی: ۲۵ دسامبر ۲۰۲۶</div>
+  </footer>
+</main>
+
+<script>
+function setLang(lang) {
+  const isFa = lang === 'fa';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isFa ? 'rtl' : 'ltr';
+  document.title = isFa
+    ? 'DovizKibris.com — گزارش فنی و بررسی سئو گوگل'
+    : 'DovizKibris.com — Technical & SEO Audit Report';
+  document.getElementById('btn-fa').classList.toggle('active', isFa);
+  document.getElementById('btn-en').classList.toggle('active', !isFa);
+  document.querySelectorAll('[data-fa][data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val.includes('<strong>')) el.innerHTML = val;
+    else el.textContent = val;
+  });
+}
+
+const p = new URLSearchParams(location.search);
+if (p.get('lang') === 'en') setLang('en');
+</script>
+</body>
+</html>
