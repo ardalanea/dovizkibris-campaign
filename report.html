@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DovizKibris.com — Executive Progress &amp; Performance Report</title>
+<style>
+  @font-face { font-family: 'IRANYekan'; src: url('./_presentation_assets/IRANYekanRegularFaNum.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'IRANYekan'; src: url('./_presentation_assets/IRANYekanBoldFaNum.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'IRANYekan'; src: url('./_presentation_assets/IRANYekanExtraBoldFaNum.ttf') format('truetype'); font-weight: 800; }
+
+  :root {
+    --bg: #F5F7FB;
+    --card: #FFFFFF;
+    --navy: #071923;
+    --navy2: #0D2B38;
+    --teal: #0DB8A5;
+    --teal-soft: rgba(13, 184, 165, 0.11);
+    --ink: #0F172A;
+    --muted: #5B6B7C;
+    --border: #E2E8F0;
+    --gold: #D99B26;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'IRANYekan', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="en"] body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    line-height: 1.6;
+  }
+
+  .lang-en { display: none; }
+  html[lang="en"] .lang-fa { display: none; }
+  html[lang="en"] .lang-en { display: block; }
+  html[lang="en"] span.lang-en, html[lang="en"] td .lang-en, html[lang="en"] th .lang-en { display: inline; }
+  html[lang="fa"] span.lang-fa, html[lang="fa"] td .lang-fa, html[lang="fa"] th .lang-fa { display: inline; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 72px; }
+
+  /* Top Hero */
+  .hero {
+    background: linear-gradient(135deg, #061A23 0%, #0C2E3D 60%, #0A3E44 100%);
+    color: #fff;
+    border-radius: 28px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(7, 25, 35, 0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: -120px; left: -120px; width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,184,165,0.28) 0%, rgba(13,184,165,0) 70%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 24px; position: relative; z-index: 2;
+  }
+  .brand-row { display: flex; align-items: center; gap: 14px; }
+  .brand-logo {
+    width: 52px; height: 52px; border-radius: 14px; background: #fff; padding: 6px;
+    object-fit: contain; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  }
+  .brand-badge {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+    color: #5EEAD4;
+  }
+  .brand-name { font-size: 20px; font-weight: 800; color: #fff; }
+
+  .controls { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.10);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: 0.2s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.20); }
+  .btn.active { background: var(--teal); border-color: var(--teal); color: #052026; }
+
+  .hero h1 { font-size: 32px; font-weight: 800; line-height: 1.35; position: relative; z-index: 2; margin-bottom: 10px; }
+  .hero p { font-size: 16px; color: rgba(235, 248, 250, 0.82); max-width: 740px; position: relative; z-index: 2; }
+  .date-pill {
+    display: inline-block; margin-top: 18px; padding: 7px 16px; border-radius: 999px;
+    background: rgba(13,184,165,0.18); border: 1px solid rgba(94,234,212,0.32);
+    color: #99F6E4; font-size: 13px; font-weight: 700; position: relative; z-index: 2;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px;
+  }
+  @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+    padding: 22px 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+  .kpi-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .kpi-val { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.2; direction: ltr; display: inline-block; }
+  .kpi-sub { font-size: 12.5px; color: #0F766E; font-weight: 700; margin-top: 6px; }
+
+  /* Sections */
+  .section {
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 30px 28px; margin-top: 22px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .sec-title { font-size: 21px; font-weight: 800; color: var(--navy); }
+  .tag {
+    padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: var(--teal-soft); color: #0F766E;
+  }
+  .tag.gold { background: rgba(217, 155, 38, 0.14); color: #9A6700; }
+
+  /* Deliverable Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+  .dcard {
+    border: 1px solid var(--border); border-radius: 18px; padding: 20px; background: #FAFBFD;
+  }
+  .dcard h3 { font-size: 16.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .dcard p { font-size: 14px; color: var(--muted); }
+  .dcard ul { margin-top: 10px; padding-inline-start: 20px; font-size: 13.8px; color: var(--ink); }
+  .dcard li { margin-bottom: 5px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: start; }
+  th { background: #F8FAFC; color: var(--muted); font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  td.num, th.num { text-align: center; direction: ltr; font-variant-numeric: tabular-nums; }
+  tr.win td { background: rgba(13, 184, 165, 0.06); font-weight: 700; }
+
+  .callout {
+    margin-top: 16px; padding: 16px 20px; border-radius: 16px;
+    background: #F0FDFA; border: 1px solid #99F6E4; color: #115E59; font-size: 14.5px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    padding: 6px 13px; border-radius: 999px; background: #F1F5F9; border: 1px solid #CBD5E1;
+    font-size: 13px; font-weight: 600; color: #1E293B; direction: ltr;
+  }
+
+  .links-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .ext-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 12px; text-decoration: none;
+    background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 700;
+  }
+  .ext-link.sec { background: #E2E8F0; color: var(--navy); }
+
+  .footer {
+    text-align: center; margin-top: 32px; color: var(--muted); font-size: 13px;
+  }
+
+  @media print {
+    .controls { display: none; }
+    body { background: #fff; }
+    .section, .kpi { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="brand-row">
+        <img class="brand-logo" src="./_presentation_assets/DovizKibris_Logo.png" alt="DovizKibris" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-badge">DOVIZKIBRIS.COM</div>
+          <div class="brand-name">
+            <span class="lang-fa">گزارش جامع عملکرد و اقدامات اجرایی</span>
+            <span class="lang-en">Executive Progress &amp; Performance Report</span>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="btnFa" onclick="setLang('fa')">فارسی</button>
+        <button class="btn" id="btnEn" onclick="setLang('en')">English</button>
+        <button class="btn" onclick="window.print()">🖨️ PDF</button>
+      </div>
+    </div>
+
+    <h1>
+      <span class="lang-fa">راه‌اندازی کامل تبلیغات گوگل، اینستاگرام، تولید محتوا و زیرساخت دیجیتال</span>
+      <span class="lang-en">Full-Scale Launch: Google Search, Meta Ads, Content &amp; Digital Upgrades</span>
+    </h1>
+    <p>
+      <span class="lang-fa">خلاصه شفاف تمام اقدامات انجام‌شده برای رشد بازدید واقعی وب‌سایت DovizKibris.com و صفحه اینستاگرام @dovizkibris در قبرس شمالی، همراه با آمار زنده و نقشه راه مرحله بعدی.</span>
+      <span class="lang-en">A clear executive overview of everything built, launched, and achieved so far to drive real Northern Cyprus visitors to DovizKibris.com and grow @dovizkibris, with live results and next steps.</span>
+    </p>
+    <div class="date-pill">
+      <span class="lang-fa">تاریخ گزارش: ۲۸ دسامبر ۲۰۲۶ (دوره راه‌اندازی اولیه)</span>
+      <span class="lang-en">Report Date: Dec 28, 2026 (Initial Launch Phase)</span>
+    </div>
+  </div>
+
+  <!-- TOP KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">
+        <span class="lang-fa">کل نمایش تبلیغات (Meta + Google)</span>
+        <span class="lang-en">Total Ad Impressions</span>
+      </div>
+      <div class="kpi-val">7,005</div>
+      <div class="kpi-sub">
+        <span class="lang-fa">۴٬۶۴۰ مخاطب یکتا در قبرس شمالی</span>
+        <span class="lang-en">4,640 unique people reached in KKTC</span>
+      </div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-label">
+        <span class="lang-fa">بازدید مستقیم وب‌سایت</span>
+        <span class="lang-en">Direct Website Traffic</span>
+      </div>
+      <div class="kpi-val">154</div>
+      <div class="kpi-sub">
+        <span class="lang-fa">۱۴۱ لود تأییدشده + ۴۳ بازدید پروفایل IG</span>
+        <span class="lang-en">141 verified loads + 43 IG profile visits</span>
+      </div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-label">
+        <span class="lang-fa">نرخ کلیک تبلیغات متا (CTR)</span>
+        <span class="lang-en">Meta Ads Blended CTR</span>
+      </div>
+      <div class="kpi-val">4.73%</div>
+      <div class="kpi-sub">
+        <span class="lang-fa">۳ برابر میانگین بازار (بهترین ویدیو: ۷.۶۹٪)</span>
+        <span class="lang-en">3× industry avg (Top video: 7.69%)</span>
+      </div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-label">
+        <span class="lang-fa">هزینه هر بازدید وب‌سایت (متا)</span>
+        <span class="lang-en">Cost per Website Visit (Meta)</span>
+      </div>
+      <div class="kpi-val">2.71 TL</div>
+      <div class="kpi-sub">
+        <span class="lang-fa">حدود ۰.۰۷ دلار به ازای هر بازدید واقعی</span>
+        <span class="lang-en">~$0.07 USD per verified landing page view</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WHAT WE BUILT -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="lang-fa">۱. خلاصه کارهای انجام‌شده تا امروز</span>
+        <span class="lang-en">1. Everything Completed &amp; Delivered So Far</span>
+      </div>
+      <span class="tag">
+        <span class="lang-fa">۵ محور اجرایی فعال</span>
+        <span class="lang-en">5 Active Pillars</span>
+      </span>
+    </div>
+
+    <div class="grid-2">
+      <div class="dcard">
+        <h3>
+          <span class="lang-fa">🎬 تولید ۱۰ محتوای تبلیغاتی اختصاصی</span>
+          <span class="lang-en">🎬 10 Custom Ad &amp; Social Creatives Produced</span>
+        </h3>
+        <p>
+          <span class="lang-fa">طراحی کامل هویت بصری تبلیغاتی متناسب با مخاطبان قبرس شمالی:</span>
+          <span class="lang-en">Full commercial creative suite tailored for Northern Cyprus audiences:</span>
+        </p>
+        <ul>
+          <li><span class="lang-fa">۶ ویدیوی عمودی (Reels) با صداگذاری ترکی و قلاب‌های ۱۲ ثانیه‌ای</span><span class="lang-en">6 vertical 9:16 videos (Turkish voiceover + 12s high-CTR hooks)</span></li>
+          <li><span class="lang-fa">۱ پوستر اصلی فید (4:5) و ۱ اسلاید آموزشی ۴ صفحه‌ای (Carousel)</span><span class="lang-en">1 Flagship 4:5 Feed Poster + 1 4-Slide Educational Carousel</span></li>
+          <li><span class="lang-fa">۲ استوری تعاملی (9:16) و ۱ طرح مقایسه‌ای ریتارگتینگ (1:1)</span><span class="lang-en">2 Interactive Story Ads (9:16) + 1 Retargeting Comparison Ad (1:1)</span></li>
+        </ul>
+      </div>
+
+      <div class="dcard">
+        <h3>
+          <span class="lang-fa">📣 راه‌اندازی تبلیغات هدفمند اینستاگرام و فیسبوک</span>
+          <span class="lang-en">📣 Targeted Meta Ads (Instagram &amp; Facebook)</span>
+        </h3>
+        <p>
+          <span class="lang-fa">هدف‌گیری دقیق جغرافیایی روی هر ۶ منطقه قبرس شمالی (بدون هدررفت بودجه در جنوب):</span>
+          <span class="lang-en">Precision pin-targeting across all 6 Northern Cyprus districts (all languages):</span>
+        </p>
+        <ul>
+          <li><span class="lang-fa">مناطق هدف: فاماگوستا، گیرنه، لفکوشا، اسکله/کارپاز، گوزل‌یورت، لفکه</span><span class="lang-en">Districts: Famagusta, Kyrenia, Lefkoşa, İskele/Karpaz, Güzelyurt, Lefke</span></li>
+          <li><span class="lang-fa">بخش ترافیک وب‌سایت (۱۵۰ لیر روزانه) + رشد صفحه اینستاگرام (۷۵ لیر روزانه)</span><span class="lang-en">Website Traffic Ad Set (150 TL/day) + IG Profile Visits Ad Set (75 TL/day)</span></li>
+          <li><span class="lang-fa">۶ محتوا در موج اول فعال و ۴ محتوای رزرو آماده برای موج دوم</span><span class="lang-en">6 creatives live in Wave 1 + 4 reserve creatives ready for Wave 2 refresh</span></li>
+        </ul>
+      </div>
+
+      <div class="dcard">
+        <h3>
+          <span class="lang-fa">🔎 راه‌اندازی تبلیغات سرچ گوگل (ترکی + انگلیسی)</span>
+          <span class="lang-en">🔎 Google Search Ads (Turkish + English)</span>
+        </h3>
+        <p>
+          <span class="lang-fa">حضور در ردیف اول نتایج گوگل برای کاربرانی که همین لحظه دنبال نرخ ارز قبرس هستند:</span>
+          <span class="lang-en">Top-of-Google placement capturing users actively searching live Cyprus currency rates:</span>
+        </p>
+        <ul>
+          <li><span class="lang-fa">دو گروه تبلیغاتی فعال (کلمات کلیدی ترکی + انگلیسی) با بودجه ۳ دلار روزانه</span><span class="lang-en">2 active ad groups (Turkish + English keywords) at $3/day budget</span></li>
+          <li><span class="lang-fa">کنترل سقف هزینه هر کلیک و مسدودسازی نام رقبا برای جلوگیری از هدررفت بودجه</span><span class="lang-en">Max CPC cap + negative-keyword filtering protecting budget from wasted clicks</span></li>
+          <li><span class="lang-fa">موجودی باقی‌مانده تبلیغات گوگل: ۶۴.۱۴ دلار (~۱۹ روز ادامه کمپین)</span><span class="lang-en">Remaining Google Ads balance: $64.14 USD (~19 days runway)</span></li>
+        </ul>
+      </div>
+
+      <div class="dcard">
+        <h3>
+          <span class="lang-fa">💻 ارتقای محصول، نمایشگر تلویزیون دفاتر و سئو</span>
+          <span class="lang-en">💻 Website Redesign, Office TV Board &amp; SEO Audit</span>
+        </h3>
+        <p>
+          <span class="lang-fa">فراتر از تبلیغات پولی، زیرساخت تبدیل بازدیدکننده به کاربر دائمی طراحی شد:</span>
+          <span class="lang-en">Beyond paid ads, we built ready-to-preview digital product upgrades:</span>
+        </p>
+        <ul>
+          <li><span class="lang-fa">نمونه بازطراحی مدرن وب‌سایت (کاملاً ریسپانسیو موبایل، تبلت و دسکتاپ)</span><span class="lang-en">Modern Website Redesign prototype (fully responsive across phone, tablet, PC)</span></li>
+          <li><span class="lang-fa">سیستم نمایشگر تلویزیون دفاتر (حالت افقی 16:9، عمودی 9:16 و چرخش ۹۰ درجه)</span><span class="lang-en">Office TV Live Rate Board (16:9 Landscape, 9:16 Vertical &amp; 90° Rotated modes)</span></li>
+          <li><span class="lang-fa">گزارش فنی سئو (FA/EN) و برنامه‌ریزی خودکار ۸ پست اینستاگرام تا ۹ ژانویه</span><span class="lang-en">Technical SEO Audit (FA/EN) + 8 organic @dovizkibris posts scheduled through Jan 9</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="links-row">
+      <a class="ext-link" href="https://ardalanea.github.io/dovizkibris-campaign/redesign.html" target="_blank">🌐 <span class="lang-fa">پیش‌نمایش بازطراحی سایت</span><span class="lang-en">Website Redesign Demo</span></a>
+      <a class="ext-link" href="https://ardalanea.github.io/dovizkibris-campaign/tv.html" target="_blank">📺 <span class="lang-fa">نمایشگر تلویزیون دفاتر</span><span class="lang-en">Office TV Display Demo</span></a>
+      <a class="ext-link sec" href="https://ardalanea.github.io/dovizkibris-campaign/audit.html" target="_blank">📊 <span class="lang-fa">گزارش فنی سئو</span><span class="lang-en">Technical SEO Audit</span></a>
+      <a class="ext-link sec" href="https://www.instagram.com/reel/DharkBFquId/" target="_blank">📱 @dovizkibris Reel</a>
+    </div>
+  </div>
+
+  <!-- SECTION 2: META ADS RESULTS -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="lang-fa">۲. نتایج زنده تبلیغات متا (اینستاگرام و فیسبوک)</span>
+        <span class="lang-en">2. Live Meta Ads Performance (Instagram &amp; Facebook)</span>
+      </div>
+      <span class="tag">
+        <span class="lang-fa">هزینه کل تا این لحظه: ۳۲۷.۵۸ لیر</span>
+        <span class="lang-en">Total Spend So Far: 327.58 TL</span>
+      </span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-fa">محتوای تبلیغاتی</span><span class="lang-en">Creative</span></th>
+            <th><span class="lang-fa">هدف</span><span class="lang-en">Goal</span></th>
+            <th class="num"><span class="lang-fa">هزینه (TL)</span><span class="lang-en">Spend (TL)</span></th>
+            <th class="num"><span class="lang-fa">نمایش</span><span class="lang-en">Impressions</span></th>
+            <th class="num"><span class="lang-fa">کلیک کل</span><span class="lang-en">Clicks</span></th>
+            <th class="num"><span class="lang-fa">کلیک لینک</span><span class="lang-en">Link Clicks</span></th>
+            <th class="num">CTR</th>
+            <th class="num">CPC (TL)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td>03 — Fast 12s Thumbstop Hook Video ⭐</td>
+            <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
+            <td class="num">102.38</td><td class="num">1,859</td><td class="num">143</td><td class="num">78</td><td class="num">7.69%</td><td class="num">0.72</td>
+          </tr>
+          <tr>
+            <td>04 — 4-Slide Educational Carousel</td>
+            <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
+            <td class="num">67.79</td><td class="num">1,335</td><td class="num">52</td><td class="num">34</td><td class="num">3.90%</td><td class="num">1.30</td>
+          </tr>
+          <tr>
+            <td>01 — Flagship 4:5 Feed Poster</td>
+            <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
+            <td class="num">36.29</td><td class="num">915</td><td class="num">33</td><td class="num">17</td><td class="num">3.61%</td><td class="num">1.10</td>
+          </tr>
+          <tr>
+            <td>02 — Hero Product Reel (20s VO)</td>
+            <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
+            <td class="num">24.94</td><td class="num">391</td><td class="num">12</td><td class="num">5</td><td class="num">3.07%</td><td class="num">2.08</td>
+          </tr>
+          <tr>
+            <td>IG Profile 01 — Archive Calendar Reel (VO)</td>
+            <td><span class="lang-fa">پروفایل IG</span><span class="lang-en">IG Profile</span></td>
+            <td class="num">84.14</td><td class="num">1,714</td><td class="num">55</td><td class="num">37</td><td class="num">3.21%</td><td class="num">1.53</td>
+          </tr>
+          <tr>
+            <td>IG Profile 02 — Comparison Reel (VO)</td>
+            <td><span class="lang-fa">پروفایل IG</span><span class="lang-en">IG Profile</span></td>
+            <td class="num">12.04</td><td class="num">254</td><td class="num">11</td><td class="num">6</td><td class="num">4.33%</td><td class="num">1.09</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="lang-fa"><strong>تحلیل کلیدی:</strong> با بودجه بسیار کم (۳۲۷.۵۸ لیر)، تبلیغات به <strong>۴٬۶۴۰ نفر یکتا</strong> در قبرس شمالی نمایش داده شده، <strong>۱٬۰۲۴ بازدید ویدیو</strong> و <strong>۱٬۲۵۶ تعامل</strong> ثبت کرده و <strong>۱۲۱ بازدید واقعی تأییدشده وب‌سایت</strong> با هزینه تنها <strong>۲.۷۱ لیر</strong> به ازای هر بازدید ایجاد کرده است. ویدیوی ۱۲ ثانیه‌ای با نرخ کلیک <strong>۷.۶۹٪</strong> ستاره اصلی کمپین است.</span>
+      <span class="lang-en"><strong>Key Takeaway:</strong> With just 327.58 TL spent, Meta Ads reached <strong>4,640 unique Northern Cyprus users</strong>, generated <strong>1,024 video views</strong>, <strong>1,256 engagements</strong>, and <strong>121 verified landing page views</strong> at only <strong>2.71 TL (~$0.07) per visit</strong>. The 12-second Hook Video is a standout winner at <strong>7.69% CTR</strong>.</span>
+    </div>
+  </div>
+
+  <!-- SECTION 3: GOOGLE SEARCH RESULTS -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="lang-fa">۳. نتایج زنده تبلیغات سرچ گوگل (Google Search)</span>
+        <span class="lang-en">3. Live Google Search Ads Performance</span>
+      </div>
+      <span class="tag gold">
+        <span class="lang-fa">هزینه کل: ۱۰.۷۷ دلار · موجودی باقی‌مانده: ۶۴.۱۴ دلار</span>
+        <span class="lang-en">Spend: $10.77 USD · Balance Left: $64.14 USD</span>
+      </span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-fa">گروه تبلیغاتی</span><span class="lang-en">Ad Group</span></th>
+            <th class="num"><span class="lang-fa">هزینه (USD)</span><span class="lang-en">Spend (USD)</span></th>
+            <th class="num"><span class="lang-fa">نمایش در گوگل</span><span class="lang-en">Impressions</span></th>
+            <th class="num"><span class="lang-fa">کلیک به سایت</span><span class="lang-en">Clicks to Site</span></th>
+            <th class="num">CTR</th>
+            <th class="num"><span class="lang-fa">میانگین CPC</span><span class="lang-en">Avg CPC</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Turkish — Kıbrıs Anlık Döviz Kurları</td>
+            <td class="num">$7.42</td><td class="num">171</td><td class="num">10</td><td class="num">5.85%</td><td class="num">$0.74</td>
+          </tr>
+          <tr class="win">
+            <td>English — North Cyprus Exchange Rates</td>
+            <td class="num">$3.35</td><td class="num">366</td><td class="num">10</td><td class="num">2.73%</td><td class="num">$0.34</td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-fa">مجموع سرچ گوگل</span><span class="lang-en">Total Google Search</span></strong></td>
+            <td class="num"><strong>$10.77</strong></td><td class="num"><strong>537</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>3.72%</strong></td><td class="num"><strong>$0.54</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top: 16px; font-size: 14px; color: var(--muted);">
+      <span class="lang-fa"><strong>نمونه جستجوهای واقعی کاربران در گوگل که مستقیم وارد DovizKibris.com شدند:</strong></span>
+      <span class="lang-en"><strong>Real high-intent Google searches that clicked directly into DovizKibris.com:</strong></span>
+    </p>
+    <div class="chips">
+      <span class="chip">kıbrıs pound kaç tl</span>
+      <span class="chip">stg alış satış kktc</span>
+      <span class="chip">kıbrıs ta 1 dolar kaç tl</span>
+      <span class="chip">kıbrısta dolar ne kadar</span>
+      <span class="chip">what is the currency rate of cyprus</span>
+      <span class="chip">cyprus currency</span>
+      <span class="chip">exchange money calculator</span>
+      <span class="chip">all currency rate</span>
+    </div>
+  </div>
+
+  <!-- SECTION 4: NEXT STEPS -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">
+        <span class="lang-fa">۴. برنامه مرحله بعدی (هفته ۲ تا ۴)</span>
+        <span class="lang-en">4. Next Steps Roadmap (Weeks 2–4)</span>
+      </div>
+      <span class="tag">
+        <span class="lang-fa">بهینه‌سازی مستمر</span>
+        <span class="lang-en">Continuous Optimization</span>
+      </span>
+    </div>
+    <div class="dcard" style="background: #fff;">
+      <ul>
+        <li>
+          <span class="lang-fa"><strong>تصفیه کلمات کلیدی گوگل:</strong> مسدودسازی جستجوهای غیرمرتبط (مانند جستجوهای جغرافیایی عمومی) تا ۱۰۰٪ بودجه گوگل صرف کاربران واقعی نرخ ارز شود.</span>
+          <span class="lang-en"><strong>Google Search-Term Refinement:</strong> Continuously blocking non-currency geography queries so 100% of search budget converts real currency-rate seekers.</span>
+        </li>
+        <li>
+          <span class="lang-fa"><strong>موج دوم محتواهای متا (روز ۷ تا ۱۰):</strong> جایگزینی تبلیغات ضعیف‌تر با ۴ محتوای رزرو آماده برای جلوگیری از تکرار و خستگی مخاطبان قبرس شمالی.</span>
+          <span class="lang-en"><strong>Wave 2 Meta Creative Refresh (Days 7–10):</strong> Rotating in our 4 reserve creatives and shifting budget toward top-performing ads to keep CTR high and prevent audience fatigue.</span>
+        </li>
+        <li>
+          <span class="lang-fa"><strong>انتشار خودکار اینستاگرام تا ۹ ژانویه:</strong> ۷ پست و ریلز برنامه‌ریزی‌شده هر ۲ روز یک‌بار جهت رشد ارگانیک صفحه @dovizkibris.</span>
+          <span class="lang-en"><strong>Automated @dovizkibris Organic Growth:</strong> 7 scheduled Reels and carousels publishing every 2 days through Jan 9 to build lasting brand presence.</span>
+        </li>
+        <li>
+          <span class="lang-fa"><strong>بازطراحی وب‌سایت و سئو ارگانیک:</strong> پس از تأیید پیش‌نمایش سایت جدید و نمایشگر تلویزیون دفاتر، اجرای نسخه نهایی برای جذب ترافیک رایگان (ارگانیک) گوگل.</span>
+          <span class="lang-en"><strong>Website &amp; TV Rollout:</strong> Upon approval of the website redesign and office TV display demos, deploying the SEO-ready architecture to unlock free organic Google traffic.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    DovizKibris.com · Digital Growth &amp; Campaign Report · Dec 28, 2026
+  </div>
+</div>
+
+<script>
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+  document.getElementById('btnFa').classList.toggle('active', l === 'fa');
+  document.getElementById('btnEn').classList.toggle('active', l === 'en');
+}
+</script>
+</body>
+</html>
