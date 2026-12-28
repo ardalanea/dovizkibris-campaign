@@ -177,6 +177,51 @@
     text-align: center; margin-top: 32px; color: var(--muted); font-size: 13px;
   }
 
+
+  /* In-page Lightbox Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(5, 16, 26, 0.84);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    position: relative; width: 100%; max-width: 440px; max-height: 92vh;
+    background: #0B1F2C; border: 1px solid rgba(94,234,212,0.28);
+    border-radius: 24px; padding: 16px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    color: #fff; font-weight: 700; font-size: 14px; direction: ltr;
+  }
+  .modal-close {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,0.14); color: #fff; font-size: 18px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.26); }
+  .modal-body {
+    position: relative; width: 100%; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; border-radius: 16px; background: #040D14;
+  }
+  .modal-body video, .modal-body img {
+    width: 100%; max-height: 74vh; object-fit: contain; display: block; border-radius: 14px;
+  }
+  .modal-nav {
+    display: none; align-items: center; justify-content: space-between; gap: 10px; direction: ltr;
+  }
+  .modal-nav.show { display: flex; }
+  .mnav-btn {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.10); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .mnav-btn:hover { background: #0DB8A5; color: #052026; border-color: #0DB8A5; }
+  .mnav-count { color: #99F6E4; font-size: 13px; font-weight: 700; }
+
   @media print {
     .controls { display: none; }
     body { background: #fff; }
@@ -386,32 +431,32 @@
         </thead>
         <tbody>
           <tr class="win">
-            <td><a class="ad-link" href="https://ardalanea.github.io/dovizkibris-campaign/02_Fast_12s_Video_Ad/02_Fast_12s_Hook_Ad_9x16.mp4" target="_blank"><span class="ad-pill">▶</span> 03 — Fast 12s Thumbstop Hook Video ⭐</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/02_Fast_12s_Video_Ad/02_Fast_12s_Hook_Ad_9x16.mp4','03 — Fast 12s Thumbstop Hook Video')"><span class="ad-pill">▶</span> 03 — Fast 12s Thumbstop Hook Video ⭐</a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">176.20</td><td class="num">3,372</td><td class="num">206</td><td class="num">113</td><td class="num">6.11%</td><td class="num">0.86</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="https://ardalanea.github.io/dovizkibris-campaign/04_Carousel_4Slides/04_Carousel_Slide_01.png" target="_blank"><span class="ad-pill">🖼️</span> 04 — 4-Slide Educational Carousel</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('carousel','','04 — 4-Slide Educational Carousel')"><span class="ad-pill">🖼️</span> 04 — 4-Slide Educational Carousel</a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">70.10</td><td class="num">1,379</td><td class="num">55</td><td class="num">36</td><td class="num">3.99%</td><td class="num">1.27</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="https://ardalanea.github.io/dovizkibris-campaign/03_Feed_Poster_4x5/03_Feed_Poster_4x5.png" target="_blank"><span class="ad-pill">🖼️</span> 01 — Flagship 4:5 Feed Poster</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('image','https://ardalanea.github.io/dovizkibris-campaign/03_Feed_Poster_4x5/03_Feed_Poster_4x5.png','01 — Flagship 4:5 Feed Poster')"><span class="ad-pill">🖼️</span> 01 — Flagship 4:5 Feed Poster</a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">36.29</td><td class="num">915</td><td class="num">33</td><td class="num">17</td><td class="num">3.61%</td><td class="num">1.10</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="https://ardalanea.github.io/dovizkibris-campaign/01_Hero_Reel/01_Hero_Product_Reel_9x16.mp4" target="_blank"><span class="ad-pill">▶</span> 02 — Hero Product Reel (20s VO)</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/01_Hero_Reel/01_Hero_Product_Reel_9x16.mp4','02 — Hero Product Reel (20s VO)')"><span class="ad-pill">▶</span> 02 — Hero Product Reel (20s VO)</a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">30.85</td><td class="num">540</td><td class="num">20</td><td class="num">10</td><td class="num">3.70%</td><td class="num">1.54</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="https://ardalanea.github.io/dovizkibris-campaign/08_Video_ArchiveCalendar_VO/07_ArchiveCalendar_VO_9x16.mp4" target="_blank"><span class="ad-pill">▶</span> IG Profile 01 — Archive Calendar Reel (VO)</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/08_Video_ArchiveCalendar_VO/07_ArchiveCalendar_VO_9x16.mp4','IG Profile 01 — Archive Calendar Reel (VO)')"><span class="ad-pill">▶</span> IG Profile 01 — Archive Calendar Reel (VO)</a></td>
             <td><span class="lang-fa">پروفایل IG</span><span class="lang-en">IG Profile</span></td>
             <td class="num">112.91</td><td class="num">2,352</td><td class="num">69</td><td class="num">46</td><td class="num">2.93%</td><td class="num">1.64</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="https://ardalanea.github.io/dovizkibris-campaign/09_Video_Comparison_VO/08_Comparison_VO_9x16.mp4" target="_blank"><span class="ad-pill">▶</span> IG Profile 02 — Comparison Reel (VO)</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/09_Video_Comparison_VO/08_Comparison_VO_9x16.mp4','IG Profile 02 — Comparison Reel (VO)')"><span class="ad-pill">▶</span> IG Profile 02 — Comparison Reel (VO)</a></td>
             <td><span class="lang-fa">پروفایل IG</span><span class="lang-en">IG Profile</span></td>
             <td class="num">16.12</td><td class="num">368</td><td class="num">16</td><td class="num">10</td><td class="num">4.35%</td><td class="num">1.01</td>
           </tr>
@@ -530,5 +575,74 @@ function setLang(l) {
   document.getElementById('btnEn').classList.toggle('active', l === 'en');
 }
 </script>
+
+<!-- In-Page Creative Preview Modal -->
+<div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closePreview()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="modalTitle">Preview</span>
+      <button class="modal-close" onclick="closePreview()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-nav" id="modalNav">
+      <button class="mnav-btn" onclick="stepSlide(-1)">← Prev</button>
+      <span class="mnav-count" id="modalCount">1 / 4</span>
+      <button class="mnav-btn" onclick="stepSlide(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CAROUSEL_SLIDES = [
+  "https://ardalanea.github.io/dovizkibris-campaign/04_Carousel_4Slides/04_Carousel_Slide_01.png",
+  "https://ardalanea.github.io/dovizkibris-campaign/04_Carousel_4Slides/04_Carousel_Slide_02.png",
+  "https://ardalanea.github.io/dovizkibris-campaign/04_Carousel_4Slides/04_Carousel_Slide_03.png",
+  "https://ardalanea.github.io/dovizkibris-campaign/04_Carousel_4Slides/04_Carousel_Slide_04.png"
+];
+let curSlide = 0;
+
+function openPreview(type, url, title) {
+  const modal = document.getElementById('previewModal');
+  const body = document.getElementById('modalBody');
+  const nav = document.getElementById('modalNav');
+  document.getElementById('modalTitle').textContent = title;
+  nav.classList.remove('show');
+  if (type === 'video') {
+    body.innerHTML = `<video src="${url}" controls autoplay playsinline></video>`;
+  } else if (type === 'carousel') {
+    curSlide = 0;
+    nav.classList.add('show');
+    renderSlide();
+  } else {
+    body.innerHTML = `<img src="${url}" alt="${title}">`;
+  }
+  modal.classList.add('open');
+}
+
+function renderSlide() {
+  document.getElementById('modalBody').innerHTML = `<img src="${CAROUSEL_SLIDES[curSlide]}" alt="Slide ${curSlide+1}">`;
+  document.getElementById('modalCount').textContent = `${curSlide + 1} / ${CAROUSEL_SLIDES.length}`;
+}
+
+function stepSlide(delta) {
+  curSlide = (curSlide + delta + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length;
+  renderSlide();
+}
+
+function closePreview() {
+  const modal = document.getElementById('previewModal');
+  modal.classList.remove('open');
+  document.getElementById('modalBody').innerHTML = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePreview();
+  if (document.getElementById('modalNav').classList.contains('show')) {
+    if (e.key === 'ArrowRight') stepSlide(1);
+    if (e.key === 'ArrowLeft') stepSlide(-1);
+  }
+});
+</script>
+
 </body>
 </html>
