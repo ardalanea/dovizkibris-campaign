@@ -222,8 +222,50 @@
   .mnav-btn:hover { background: #0DB8A5; color: #052026; border-color: #0DB8A5; }
   .mnav-count { color: #99F6E4; font-size: 13px; font-weight: 700; }
 
+  /* Interactive Metric Hover Explainer Popover */
+  .tip-trigger {
+    cursor: help;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1.5px dashed rgba(13, 184, 165, 0.55);
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .tip-trigger:hover { color: #0B7A75; border-bottom-color: #0DB8A5; }
+  .tip-dot {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: rgba(13, 184, 165, 0.14); color: #0B7A75;
+    font-size: 10px; font-weight: 800; line-height: 1; font-style: normal;
+  }
+  .metric-tip {
+    position: fixed; z-index: 99999; pointer-events: none;
+    width: 310px; max-width: calc(100vw - 24px);
+    background: #0F172A; color: #F8FAFC;
+    border: 1px solid rgba(13, 184, 165, 0.45);
+    border-radius: 14px; padding: 14px 16px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.36);
+    opacity: 0; transform: translateY(6px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    font-family: inherit;
+  }
+  .metric-tip.show { opacity: 1; transform: translateY(0); }
+  .metric-tip-title {
+    font-size: 13px; font-weight: 800; color: #5EEAD4;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+  }
+  .metric-tip-body {
+    font-size: 12.5px; line-height: 1.65; color: #E2E8F0;
+  }
+  .metric-tip-note {
+    margin-top: 8px; padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 12px; line-height: 1.55; color: #FDE68A; font-weight: 600;
+  }
+
   @media print {
-    .controls { display: none; }
+    .controls, .metric-tip { display: none; }
     body { background: #fff; }
     .section, .kpi { box-shadow: none; break-inside: avoid; }
   }
@@ -421,12 +463,12 @@
           <tr>
             <th><span class="lang-fa">محتوای تبلیغاتی</span><span class="lang-en">Creative</span></th>
             <th><span class="lang-fa">هدف</span><span class="lang-en">Goal</span></th>
-            <th class="num"><span class="lang-fa">هزینه (TL)</span><span class="lang-en">Spend (TL)</span></th>
-            <th class="num"><span class="lang-fa">نمایش</span><span class="lang-en">Impressions</span></th>
-            <th class="num"><span class="lang-fa">کلیک کل</span><span class="lang-en">Clicks</span></th>
-            <th class="num"><span class="lang-fa">کلیک لینک</span><span class="lang-en">Link Clicks</span></th>
-            <th class="num">CTR</th>
-            <th class="num">CPC (TL)</th>
+            <th class="num"><span class="tip-trigger" data-tip="spend"><span class="lang-fa">هزینه (TL)</span><span class="lang-en">Spend (TL)</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="impressions"><span class="lang-fa">نمایش</span><span class="lang-en">Impressions</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="clicks"><span class="lang-fa">کلیک کل</span><span class="lang-en">Clicks</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="link_clicks"><span class="lang-fa">کلیک لینک</span><span class="lang-en">Link Clicks</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="ctr">CTR<i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="cpc">CPC (TL)<i class="tip-dot">?</i></span></th>
           </tr>
         </thead>
         <tbody>
@@ -498,11 +540,11 @@
         <thead>
           <tr>
             <th><span class="lang-fa">گروه تبلیغاتی</span><span class="lang-en">Ad Group</span></th>
-            <th class="num"><span class="lang-fa">هزینه (USD)</span><span class="lang-en">Spend (USD)</span></th>
-            <th class="num"><span class="lang-fa">نمایش در گوگل</span><span class="lang-en">Impressions</span></th>
-            <th class="num"><span class="lang-fa">کلیک به سایت</span><span class="lang-en">Clicks to Site</span></th>
-            <th class="num">CTR</th>
-            <th class="num"><span class="lang-fa">میانگین CPC</span><span class="lang-en">Avg CPC</span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_spend"><span class="lang-fa">هزینه (USD)</span><span class="lang-en">Spend (USD)</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_impressions"><span class="lang-fa">نمایش در گوگل</span><span class="lang-en">Impressions</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_clicks"><span class="lang-fa">کلیک به سایت</span><span class="lang-en">Clicks to Site</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_ctr">CTR<i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_cpc"><span class="lang-fa">میانگین CPC</span><span class="lang-en">Avg CPC</span><i class="tip-dot">?</i></span></th>
           </tr>
         </thead>
         <tbody>
@@ -652,6 +694,96 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') stepSlide(-1);
   }
 });
+
+// Interactive Hover / Tap Metric Explainer Frame
+const METRIC_TIPS = {
+  spend: {
+    fa: { t: 'هزینه تبلیغ (Spend)', b: 'مبلغ واقعی که تا این لحظه از بودجه روزانه برای نمایش این محتوا در اینستاگرام و فیسبوک مصرف شده است.', n: 'بودجه به صورت خودکار بیشتر روی محتواهایی می‌رود که بهترین نتیجه را می‌گیرند.' },
+    en: { t: 'Ad Spend (TL)', b: 'The exact amount spent so far from the daily budget to deliver this creative on Instagram and Facebook.', n: 'Meta automatically shifts more budget toward the highest-performing creatives.' }
+  },
+  impressions: {
+    fa: { t: 'نمایش (Impressions)', b: 'تعداد دفعاتی که این تبلیغ روی صفحه گوشی یا کامپیوتر کاربران قبرس شمالی دیده شده است.', n: 'هرچه این عدد بالاتر باشد، برند DovizKibris بیشتر در ذهن مخاطب ثبت می‌شود.' },
+    en: { t: 'Impressions', b: 'Total number of times this ad appeared on screens across Northern Cyprus.', n: 'Higher impressions build strong local brand recognition for DovizKibris.' }
+  },
+  clicks: {
+    fa: { t: 'کلیک کل (Total Clicks)', b: 'مجموع تمام کلیک‌های کاربر روی تبلیغ: شامل باز کردن لینک، دیدن پروفایل، لایک، ذخیره، کامنت یا بزرگ کردن ویدیو.', n: 'این عدد نشان‌دهنده میزان جذابیت کلی تبلیغ و توقف کاربر روی آن است.' },
+    en: { t: 'Total Clicks (All)', b: 'Every tap on the ad — including link clicks, profile visits, likes, saves, comments, or expanding the video.', n: 'Measures overall thumb-stop appeal and audience interest.' }
+  },
+  link_clicks: {
+    fa: { t: 'کلیک لینک (Link Clicks)', b: 'تعداد دفعاتی که کاربر مستقیماً روی دکمه یا لینک تبلیغ کلیک کرده تا وارد سایت DovizKibris.com یا صفحه اینستاگرام شود.', n: 'این مهم‌ترین عدد برای جذب بازدیدکننده واقعی به وب‌سایت است.' },
+    en: { t: 'Direct Link Clicks', b: 'Number of times users tapped directly on the ad link/button to open DovizKibris.com or our Instagram page.', n: 'This is the key metric for driving real visitors to the website.' }
+  },
+  ctr: {
+    fa: { t: 'نرخ کلیک — CTR (Click-Through Rate)', b: 'درصد افرادی که بعد از دیدن تبلیغ روی آن کلیک کرده‌اند (کلیک ÷ نمایش × ۱۰۰).', n: 'میانگین بازار ۱ تا ۱.۵٪ است؛ عدد بالای ۴٪ یعنی تبلیغ حدود ۳ برابر قوی‌تر از میانگین عمل کرده!' },
+    en: { t: 'Click-Through Rate (CTR)', b: 'Percentage of viewers who clicked after seeing the ad (Clicks ÷ Impressions × 100).', n: 'Industry average is 1%–1.5%; anything above 4% is ~3× stronger than average!' }
+  },
+  cpc: {
+    fa: { t: 'هزینه هر کلیک — CPC (Cost Per Click)', b: 'میانگین هزینه‌ای که به لیر برای هر کلیک پرداخت شده است (هزینه ÷ کلیک).', n: 'هرچه این عدد کمتر باشد بهتر است؛ زیر ۱.۵ لیر یعنی ترافیک بسیار ارزان و باکیفیت!' },
+    en: { t: 'Cost Per Click (CPC)', b: 'Average cost paid in TL for each click on the ad (Spend ÷ Clicks).', n: 'Lower is better — under 1.50 TL per click is highly cost-efficient traffic.' }
+  },
+  g_spend: {
+    fa: { t: 'هزینه سرچ گوگل (USD)', b: 'مبلغی که تا این لحظه از اعتبار تبلیغات گوگل فقط برای کلیک‌های واقعی مصرف شده است (نمایش رایگان است).', n: 'در گوگل فقط زمانی پول پرداخت می‌کنید که کاربر روی لینک سایت کلیک کند.' },
+    en: { t: 'Google Search Spend (USD)', b: 'Amount spent so far from the Google Ads budget — charged only when someone clicks (impressions are free).', n: 'You only pay when a searcher clicks through to DovizKibris.com.' }
+  },
+  g_impressions: {
+    fa: { t: 'نمایش در گوگل (Search Impressions)', b: 'تعداد دفعاتی که کاربر عبارتی مثل «kıbrıs döviz» را در گوگل جستجو کرده و سایت ما در نتایج اول نشان داده شده است.', n: 'این کاربران دقیقاً در همان لحظه دنبال نرخ ارز قبرس بوده‌اند!' },
+    en: { t: 'Google Search Impressions', b: 'How many times our ad appeared at the top of Google when someone searched for Cyprus exchange rates.', n: 'These users are actively searching for live currency rates right at that moment.' }
+  },
+  g_clicks: {
+    fa: { t: 'کلیک به سایت (Clicks to Site)', b: 'تعداد کاربرانی که پس از جستجو در گوگل، روی نتیجه ما کلیک کرده و مستقیماً وارد DovizKibris.com شده‌اند.', n: 'بالاترین کیفیت ترافیک چون کاربر خودش به دنبال سایت بوده است.' },
+    en: { t: 'Clicks to Website', b: 'Searchers who clicked our Google result and went straight to DovizKibris.com.', n: 'Highest-intent visitors because they actively searched for live rates.' }
+  },
+  g_ctr: {
+    fa: { t: 'نرخ کلیک گوگل (Search CTR)', b: 'درصد افرادی که لینک ما را در نتایج گوگل دیدند و روی آن کلیک کردند.', n: 'نرخ ۳٪ خوب و نرخ بالای ۵.۹٪ در بخش ترکی فوق‌العاده عالی است!' },
+    en: { t: 'Google Search CTR', b: 'Percentage of Google searchers who clicked our link after seeing it.', n: '3%+ is strong; our Turkish ad group at 5.96% is exceptional!' }
+  },
+  g_cpc: {
+    fa: { t: 'میانگین هزینه هر کلیک گوگل (Avg CPC)', b: 'مبلغی که به دلار برای آوردن هر جستجوگر واقعی از گوگل به وب‌سایت پرداخت شده است.', n: 'با اضافه کردن کلمات منفی، این هزینه به تدریج بهینه‌تر هم می‌شود.' },
+    en: { t: 'Average Google CPC (USD)', b: 'Average cost in USD paid for each high-intent searcher visiting DovizKibris.com.', n: 'Ongoing negative keyword filtering keeps this cost tightly optimized.' }
+  }
+};
+
+const tipEl = document.createElement('div');
+tipEl.className = 'metric-tip';
+document.body.appendChild(tipEl);
+
+function showTip(el) {
+  const key = el.getAttribute('data-tip');
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'fa';
+  const data = METRIC_TIPS[key] && METRIC_TIPS[key][lang];
+  if (!data) return;
+  tipEl.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  tipEl.innerHTML = `<div class="metric-tip-title">💡 ${data.t}</div><div class="metric-tip-body">${data.b}</div><div class="metric-tip-note">${data.n}</div>`;
+  tipEl.classList.add('show');
+  const rect = el.getBoundingClientRect();
+  const tw = tipEl.offsetWidth || 310;
+  const th = tipEl.offsetHeight || 130;
+  let left = rect.left + rect.width / 2 - tw / 2;
+  left = Math.max(12, Math.min(window.innerWidth - tw - 12, left));
+  let top = rect.top - th - 12;
+  if (top < 12) top = rect.bottom + 12;
+  tipEl.style.left = left + 'px';
+  tipEl.style.top = top + 'px';
+}
+
+function hideTip() { tipEl.classList.remove('show'); }
+
+document.querySelectorAll('.tip-trigger').forEach(el => {
+  el.addEventListener('mouseenter', () => showTip(el));
+  el.addEventListener('mouseleave', hideTip);
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    if (tipEl.classList.contains('show') && tipEl.dataset.active === el.getAttribute('data-tip')) {
+      hideTip();
+      tipEl.dataset.active = '';
+    } else {
+      tipEl.dataset.active = el.getAttribute('data-tip');
+      showTip(el);
+    }
+  });
+});
+document.addEventListener('click', hideTip);
+window.addEventListener('scroll', hideTip, { passive: true });
 </script>
 
 </body>
