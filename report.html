@@ -269,7 +269,14 @@
     body { background: #fff; }
     .section, .kpi { box-shadow: none; break-inside: avoid; }
   }
+
+  .ic { width: 16px; height: 16px; vertical-align: -3px; stroke-width: 2.1; flex-shrink: 0; display: inline-block; }
+  .ic-xs { width: 12px; height: 12px; vertical-align: -1.5px; stroke-width: 2.4; display: inline-block; }
+  .ic-star { width: 14px; height: 14px; vertical-align: -2px; stroke: #D97706; fill: #FBBF24; display: inline-block; margin-inline-start: 4px; }
+  .ic-flame { width: 14px; height: 14px; vertical-align: -2px; stroke: #EA580C; fill: #FB923C; display: inline-block; margin-inline-start: 4px; }
+  .tip-icon { width: 14px; height: 14px; stroke: #0DB8A5; stroke-width: 2.2; display: inline-block; vertical-align: -2px; }
 </style>
+<script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 <div class="wrap">
@@ -289,7 +296,7 @@
       <div class="controls">
         <button class="btn active" id="btnFa" onclick="setLang('fa')">فارسی</button>
         <button class="btn" id="btnEn" onclick="setLang('en')">English</button>
-        <button class="btn" onclick="window.print()">🖨️ PDF</button>
+        <button class="btn" onclick="window.print()"><i data-lucide="printer" class="ic"></i> PDF</button>
       </div>
     </div>
 
@@ -374,8 +381,8 @@
     <div class="grid-2">
       <div class="dcard">
         <h3>
-          <span class="lang-fa">🎬 تولید ۱۰ محتوای تبلیغاتی اختصاصی</span>
-          <span class="lang-en">🎬 10 Custom Ad &amp; Social Creatives Produced</span>
+          <span class="lang-fa"><i data-lucide="clapperboard" class="ic"></i> تولید ۱۰ محتوای تبلیغاتی اختصاصی</span>
+          <span class="lang-en"><i data-lucide="clapperboard" class="ic"></i> 10 Custom Ad &amp; Social Creatives Produced</span>
         </h3>
         <p>
           <span class="lang-fa">طراحی کامل هویت بصری تبلیغاتی متناسب با مخاطبان قبرس شمالی:</span>
@@ -390,8 +397,8 @@
 
       <div class="dcard">
         <h3>
-          <span class="lang-fa">📣 راه‌اندازی تبلیغات هدفمند اینستاگرام و فیسبوک</span>
-          <span class="lang-en">📣 Targeted Meta Ads (Instagram &amp; Facebook)</span>
+          <span class="lang-fa"><i data-lucide="megaphone" class="ic"></i> راه‌اندازی تبلیغات هدفمند اینستاگرام و فیسبوک</span>
+          <span class="lang-en"><i data-lucide="megaphone" class="ic"></i> Targeted Meta Ads (Instagram &amp; Facebook)</span>
         </h3>
         <p>
           <span class="lang-fa">هدف‌گیری دقیق جغرافیایی روی هر ۶ منطقه قبرس شمالی (بدون هدررفت بودجه در جنوب):</span>
@@ -406,8 +413,8 @@
 
       <div class="dcard">
         <h3>
-          <span class="lang-fa">🔎 راه‌اندازی تبلیغات سرچ گوگل (ترکی + انگلیسی)</span>
-          <span class="lang-en">🔎 Google Search Ads (Turkish + English)</span>
+          <span class="lang-fa"><i data-lucide="search" class="ic"></i> راه‌اندازی تبلیغات سرچ گوگل (ترکی + انگلیسی)</span>
+          <span class="lang-en"><i data-lucide="search" class="ic"></i> Google Search Ads (Turkish + English)</span>
         </h3>
         <p>
           <span class="lang-fa">حضور در ردیف اول نتایج گوگل برای کاربرانی که همین لحظه دنبال نرخ ارز قبرس هستند:</span>
@@ -422,8 +429,8 @@
 
       <div class="dcard">
         <h3>
-          <span class="lang-fa">📱 مدیریت و زمان‌بندی منظم اینستاگرام @dovizkibris</span>
-          <span class="lang-en">📱 Automated @dovizkibris Instagram Schedule</span>
+          <span class="lang-fa"><i data-lucide="smartphone" class="ic"></i> مدیریت و زمان‌بندی منظم اینستاگرام @dovizkibris</span>
+          <span class="lang-en"><i data-lucide="smartphone" class="ic"></i> Automated @dovizkibris Instagram Schedule</span>
         </h3>
         <p>
           <span class="lang-fa">فعال و زنده نگه‌داشتن پیج رسمی در کنار تبلیغات پولی برای اعتمادسازی بیشتر:</span>
@@ -438,9 +445,9 @@
     </div>
 
     <div class="links-row">
-      <a class="ext-link" href="https://ardalanea.github.io/dovizkibris-campaign/" target="_blank">🎨 <span class="lang-fa">مشاهده گالری کامل محتواها</span><span class="lang-en">View All Creatives Showcase</span></a>
-      <a class="ext-link" href="https://www.instagram.com/reel/DharkBFquId/" target="_blank">📱 @dovizkibris Live Reel</a>
-      <a class="ext-link sec" href="https://dovizkibris.com" target="_blank">🌐 DovizKibris.com</a>
+      <a class="ext-link" href="https://ardalanea.github.io/dovizkibris-campaign/" target="_blank"><i data-lucide="layout-grid" class="ic"></i> <span class="lang-fa">مشاهده گالری کامل محتواها</span><span class="lang-en">View All Creatives Showcase</span></a>
+      <a class="ext-link" href="https://www.instagram.com/reel/DharkBFquId/" target="_blank"><i data-lucide="instagram" class="ic"></i> @dovizkibris Live Reel</a>
+      <a class="ext-link sec" href="https://dovizkibris.com" target="_blank"><i data-lucide="globe" class="ic"></i> DovizKibris.com</a>
     </div>
   </div>
 
@@ -463,52 +470,52 @@
           <tr>
             <th><span class="lang-fa">محتوای تبلیغاتی</span><span class="lang-en">Creative</span></th>
             <th><span class="lang-fa">هدف</span><span class="lang-en">Goal</span></th>
-            <th class="num"><span class="tip-trigger" data-tip="spend"><span class="lang-fa">هزینه (TL)</span><span class="lang-en">Spend (TL)</span><i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="impressions"><span class="lang-fa">نمایش</span><span class="lang-en">Impressions</span><i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="clicks"><span class="lang-fa">کلیک کل</span><span class="lang-en">Clicks</span><i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="link_clicks"><span class="lang-fa">کلیک لینک</span><span class="lang-en">Link Clicks</span><i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="ctr">CTR<i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="cpc">CPC (TL)<i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="spend"><span class="lang-fa">هزینه (TL)</span><span class="lang-en">Spend (TL)</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="impressions"><span class="lang-fa">نمایش</span><span class="lang-en">Impressions</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="clicks"><span class="lang-fa">کلیک کل</span><span class="lang-en">Clicks</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="link_clicks"><span class="lang-fa">کلیک لینک</span><span class="lang-en">Link Clicks</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="ctr">CTR<i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="cpc">CPC (TL)<i data-lucide="help-circle" class="tip-icon"></i></span></th>
           </tr>
         </thead>
         <tbody>
           <tr class="win">
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/02_Fast_12s_Video_Ad/02_Fast_12s_Hook_Ad_9x16.mp4','03 — Fast 12s Thumbstop Hook Video')"><span class="ad-pill">▶</span> 03 — Fast 12s Thumbstop Hook Video ⭐</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/02_Fast_12s_Video_Ad/02_Fast_12s_Hook_Ad_9x16.mp4','03 — Fast 12s Thumbstop Hook Video')"><span class="ad-pill"><i data-lucide="play" class="ic-xs"></i></span> 03 — Fast 12s Thumbstop Hook Video <i data-lucide="star" class="ic-star"></i></a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">357.57</td><td class="num">7,018</td><td class="num">364</td><td class="num">212</td><td class="num">5.19%</td><td class="num">0.98</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('carousel','','04 — 4-Slide Educational Carousel')"><span class="ad-pill">🖼️</span> 04 — 4-Slide Educational Carousel</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('carousel','','04 — 4-Slide Educational Carousel')"><span class="ad-pill"><i data-lucide="images" class="ic-xs"></i></span> 04 — 4-Slide Educational Carousel</a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">98.97</td><td class="num">2,100</td><td class="num">62</td><td class="num">44</td><td class="num">2.95%</td><td class="num">1.60</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('image','https://ardalanea.github.io/dovizkibris-campaign/03_Feed_Poster_4x5/03_Feed_Poster_4x5.png','01 — Flagship 4:5 Feed Poster')"><span class="ad-pill">🖼️</span> 01 — Flagship 4:5 Feed Poster</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('image','https://ardalanea.github.io/dovizkibris-campaign/03_Feed_Poster_4x5/03_Feed_Poster_4x5.png','01 — Flagship 4:5 Feed Poster')"><span class="ad-pill"><i data-lucide="images" class="ic-xs"></i></span> 01 — Flagship 4:5 Feed Poster</a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">38.27</td><td class="num">1,012</td><td class="num">34</td><td class="num">18</td><td class="num">3.36%</td><td class="num">1.13</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/01_Hero_Reel/01_Hero_Product_Reel_9x16.mp4','02 — Hero Product Reel (20s VO)')"><span class="ad-pill">▶</span> 02 — Hero Product Reel (20s VO)</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/01_Hero_Reel/01_Hero_Product_Reel_9x16.mp4','02 — Hero Product Reel (20s VO)')"><span class="ad-pill"><i data-lucide="play" class="ic-xs"></i></span> 02 — Hero Product Reel (20s VO)</a></td>
             <td><span class="lang-fa">ترافیک سایت</span><span class="lang-en">Website</span></td>
             <td class="num">45.59</td><td class="num">838</td><td class="num">33</td><td class="num">17</td><td class="num">3.94%</td><td class="num">1.38</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/08_Video_ArchiveCalendar_VO/07_ArchiveCalendar_VO_9x16.mp4','IG Profile 01 — Archive Calendar Reel (VO)')"><span class="ad-pill">▶</span> IG Profile 01 — Archive Calendar Reel (VO)</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/08_Video_ArchiveCalendar_VO/07_ArchiveCalendar_VO_9x16.mp4','IG Profile 01 — Archive Calendar Reel (VO)')"><span class="ad-pill"><i data-lucide="play" class="ic-xs"></i></span> IG Profile 01 — Archive Calendar Reel (VO)</a></td>
             <td><span class="lang-fa">پروفایل IG</span><span class="lang-en">IG Profile</span></td>
             <td class="num">183.07</td><td class="num">3,796</td><td class="num">103</td><td class="num">72</td><td class="num">2.71%</td><td class="num">1.78</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/09_Video_Comparison_VO/08_Comparison_VO_9x16.mp4','IG Profile 02 — Comparison Reel (VO)')"><span class="ad-pill">▶</span> IG Profile 02 — Comparison Reel (VO)</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/09_Video_Comparison_VO/08_Comparison_VO_9x16.mp4','IG Profile 02 — Comparison Reel (VO)')"><span class="ad-pill"><i data-lucide="play" class="ic-xs"></i></span> IG Profile 02 — Comparison Reel (VO)</a></td>
             <td><span class="lang-fa">پروفایل IG</span><span class="lang-en">IG Profile</span></td>
             <td class="num">22.83</td><td class="num">516</td><td class="num">18</td><td class="num">13</td><td class="num">3.49%</td><td class="num">1.27</td>
           </tr>
           <tr>
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/10_Video_BentoGrid_12s/09_BentoGrid_Lifestyle_9x16.mp4','IG Profile 03 — BentoGrid Lifestyle Reel (12s)')"><span class="ad-pill">▶</span> IG Profile 03 — BentoGrid Lifestyle Reel (12s)</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/10_Video_BentoGrid_12s/09_BentoGrid_Lifestyle_9x16.mp4','IG Profile 03 — BentoGrid Lifestyle Reel (12s)')"><span class="ad-pill"><i data-lucide="play" class="ic-xs"></i></span> IG Profile 03 — BentoGrid Lifestyle Reel (12s)</a></td>
             <td><span class="lang-fa">پروفایل IG (جدید)</span><span class="lang-en">IG Profile (New)</span></td>
             <td class="num">9.24</td><td class="num">179</td><td class="num">2</td><td class="num">1</td><td class="num">1.12%</td><td class="num">4.62</td>
           </tr>
           <tr class="win">
-            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/11_Video_DailyFlash_10s/10_DailyRateFlash_9x16.mp4','IG Profile 04 — Daily Rate Flash Reel (10s)')"><span class="ad-pill">▶</span> IG Profile 04 — Daily Rate Flash Reel (10s) 🔥</a></td>
+            <td><a class="ad-link" href="javascript:void(0)" onclick="openPreview('video','https://ardalanea.github.io/dovizkibris-campaign/11_Video_DailyFlash_10s/10_DailyRateFlash_9x16.mp4','IG Profile 04 — Daily Rate Flash Reel (10s)')"><span class="ad-pill"><i data-lucide="play" class="ic-xs"></i></span> IG Profile 04 — Daily Rate Flash Reel (10s) <i data-lucide="flame" class="ic-flame"></i></a></td>
             <td><span class="lang-fa">پروفایل IG (جدید)</span><span class="lang-en">IG Profile (New)</span></td>
             <td class="num">10.15</td><td class="num">208</td><td class="num">8</td><td class="num">5</td><td class="num">3.85%</td><td class="num">1.27</td>
           </tr>
@@ -540,16 +547,16 @@
         <thead>
           <tr>
             <th><span class="lang-fa">گروه تبلیغاتی</span><span class="lang-en">Ad Group</span></th>
-            <th class="num"><span class="tip-trigger" data-tip="g_spend"><span class="lang-fa">هزینه (USD)</span><span class="lang-en">Spend (USD)</span><i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="g_impressions"><span class="lang-fa">نمایش در گوگل</span><span class="lang-en">Impressions</span><i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="g_clicks"><span class="lang-fa">کلیک به سایت</span><span class="lang-en">Clicks to Site</span><i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="g_ctr">CTR<i class="tip-dot">?</i></span></th>
-            <th class="num"><span class="tip-trigger" data-tip="g_cpc"><span class="lang-fa">میانگین CPC</span><span class="lang-en">Avg CPC</span><i class="tip-dot">?</i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_spend"><span class="lang-fa">هزینه (USD)</span><span class="lang-en">Spend (USD)</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_impressions"><span class="lang-fa">نمایش در گوگل</span><span class="lang-en">Impressions</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_clicks"><span class="lang-fa">کلیک به سایت</span><span class="lang-en">Clicks to Site</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_ctr">CTR<i data-lucide="help-circle" class="tip-icon"></i></span></th>
+            <th class="num"><span class="tip-trigger" data-tip="g_cpc"><span class="lang-fa">میانگین CPC</span><span class="lang-en">Avg CPC</span><i data-lucide="help-circle" class="tip-icon"></i></span></th>
           </tr>
         </thead>
         <tbody>
           <tr class="win">
-            <td>Turkish — Kıbrıs Anlık Döviz Kurları ⭐</td>
+            <td>Turkish — Kıbrıs Anlık Döviz Kurları <i data-lucide="star" class="ic-star"></i></td>
             <td class="num">$13.60</td><td class="num">342</td><td class="num">23</td><td class="num">6.73%</td><td class="num">$0.59</td>
           </tr>
           <tr>
@@ -633,7 +640,7 @@ function setLang(l) {
   <div class="modal-box">
     <div class="modal-head">
       <span id="modalTitle">Preview</span>
-      <button class="modal-close" onclick="closePreview()" aria-label="Close">✕</button>
+      <button class="modal-close" onclick="closePreview()" aria-label="Close"><i data-lucide="x" class="ic"></i></button>
     </div>
     <div class="modal-body" id="modalBody"></div>
     <div class="modal-nav" id="modalNav">
@@ -753,7 +760,8 @@ function showTip(el) {
   const data = METRIC_TIPS[key] && METRIC_TIPS[key][lang];
   if (!data) return;
   tipEl.dir = lang === 'fa' ? 'rtl' : 'ltr';
-  tipEl.innerHTML = `<div class="metric-tip-title">💡 ${data.t}</div><div class="metric-tip-body">${data.b}</div><div class="metric-tip-note">${data.n}</div>`;
+  tipEl.innerHTML = `<div class="metric-tip-title"><i data-lucide="info" class="ic"></i> ${data.t}</div><div class="metric-tip-body">${data.b}</div><div class="metric-tip-note">${data.n}</div>`;
+  if (window.lucide) lucide.createIcons({ root: tipEl });
   tipEl.classList.add('show');
   const rect = el.getBoundingClientRect();
   const tw = tipEl.offsetWidth || 310;
@@ -786,5 +794,6 @@ document.addEventListener('click', hideTip);
 window.addEventListener('scroll', hideTip, { passive: true });
 </script>
 
+<script>if (window.lucide) lucide.createIcons();</script>
 </body>
 </html>
